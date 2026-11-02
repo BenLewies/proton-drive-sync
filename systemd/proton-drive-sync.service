@@ -1,0 +1,9 @@
+[Unit]
+Description=Proton Drive Sync — two-way folder synchronization
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/proton-drive-sync
+TimeoutStartSec=infinity
+TimeoutStopSec=120
+UMask=0077

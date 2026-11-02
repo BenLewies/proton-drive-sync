@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "bjl.proton-drive",
+  "name": "Proton Drive Sync",
+  "version": "1.1.0",
+  "author": "Ben Lewies",
+  "description": "Your Proton Drive, in view. Two-way folder sync, live progress and clear status in the Omarchy bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "ProtonWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Proton Drive",
+    "description": "Sync status, transfer progress and errors",
+    "category": "Files",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
