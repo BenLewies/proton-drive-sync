@@ -1,10 +1,15 @@
 # Omaplug / Omarchy marketplace release preparation
 
-Repository: https://github.com/BenLewies/proton-drive-sync  
-Plugin ID: `bjl.proton-drive` (retained for existing installations)  
-Name: **Proton Drive Sync**  
-Category: **Productivity**  
-Tags: **bar, quickshell, system**  
+Repository: https://github.com/BenLewies/proton-drive-sync
+
+Plugin ID: `bjl.proton-drive` (retained for existing installations)
+
+Name: **Proton Drive Sync**
+
+Category: **Productivity**
+
+Tags: **bar, quickshell, system**
+
 Pitch: **Your drive. Always in view. Two-way Proton Drive folder sync with clear status in your Omarchy bar.**
 
 The repository is private by design. Omaplug is the plugin manager; public discovery comes through the Omarchy marketplace. This preparation does not create a listing or claim verified status.
@@ -30,7 +35,8 @@ Suggested GitHub topics: `omarchy`, `proton-drive`, `rclone`, `bisync`, `quicksh
 
 ## Submission draft
 
-Title: `[Plugin]: Proton Drive Sync`  
+Title: `[Plugin]: Proton Drive Sync`
+
 Body: [MARKETPLACE-SUBMISSION.md](MARKETPLACE-SUBMISSION.md)
 
 Current upstream requirements: [publishing guide](https://plugins.omarchy.org/publish.html), [submission guide](https://github.com/omacom/omarchy-plugin-marketplace/blob/main/SUBMISSION.md). Review these again at publication time because marketplace policy can change.
