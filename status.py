@@ -279,7 +279,13 @@ def main():
         if binding.exists() and json.loads(binding.read_text()) != {'local_folder': str(LOCAL), 'remote': REMOTE}:
             problem = 'Sync pair changed. Restore the original configuration.'
         elif initialized and not binding.exists():
-            problem = 'Legacy state detected. Follow the migration guide.'
+            # The original installed runner used this exact pair and state path.
+            # Reading its inventory is safe; the new runner still requires migration.
+            legacy_pair = (LOCAL == (Path.home() / 'ProtonDrive').resolve()
+                           and REMOTE == 'proton:'
+                           and STATE == (Path.home() / '.local/state/proton-drive-sync').resolve())
+            if not legacy_pair:
+                problem = 'Unbound legacy state does not match the original sync pair.'
     except (OSError, ValueError):
         problem = 'Cannot read the sync pair binding.'
     if problem:

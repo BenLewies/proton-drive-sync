@@ -46,6 +46,8 @@ Checks begin about two minutes after timer activation and then five minutes afte
 
 ## Migrating the original machine-local version
 
+Updating only the widget is supported with the original `~/ProtonDrive` → `proton:` pair and default state directory. The status reader can display that legacy state without changing it; background services can keep running. The following migration is needed only when replacing the old sync runner.
+
 The old scripts used fixed home paths and an unbound `initialized` marker. The packaged runner refuses that legacy state. Your currently installed code is not changed by creating or cloning this repository.
 
 For a clean migration, stop the old timer and service, preserve a backup of your local folder and the entire old state directory, then move those originals aside. Use an empty local folder and a fresh state directory for initialization. Keep the archived local files until you have checked that cloud and local contents agree; reconcile any unsynced changes explicitly. Do not delete inventory files and simply restart a two-way sync against existing data.

@@ -1,5 +1,6 @@
 import fcntl
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -117,6 +118,24 @@ class SyncTests(unittest.TestCase):
             result = status.build(False, None, False)
         self.assertFalse(result['synced'])
         self.assertIn('Initial sync required', result['detail'])
+
+    def test_widget_reads_original_legacy_pair_without_migrating_it(self):
+        status = importlib.import_module('status')
+        self.state.mkdir(parents=True)
+        (self.state / 'initialized').touch()
+        with patch.object(status, 'STATE', self.state), patch.object(status, 'LOCAL', self.local), patch.object(status, 'REMOTE', 'proton:'), patch.object(status, 'build', return_value={'text': 'legacy readable'}) as build, patch('sys.stdout', new_callable=io.StringIO) as output:
+            status.main()
+            self.assertEqual(json.loads(output.getvalue())['text'], 'legacy readable')
+            build.assert_called_once()
+        self.assertFalse((self.state / 'pair.json').exists())
+
+    def test_widget_rejects_unbound_legacy_state_for_a_different_remote(self):
+        status = importlib.import_module('status')
+        self.state.mkdir(parents=True)
+        (self.state / 'initialized').touch()
+        with patch.object(status, 'STATE', self.state), patch.object(status, 'LOCAL', self.local), patch.object(status, 'REMOTE', 'other:'), patch('sys.stdout', new_callable=io.StringIO) as output:
+            status.main()
+            self.assertTrue(json.loads(output.getvalue())['error'])
 
     def test_ambiguous_rename_is_not_misrepresented(self):
         status = importlib.import_module('status')
