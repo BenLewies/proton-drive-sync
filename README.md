@@ -10,12 +10,12 @@
 
 ## Know where your files stand
 
-- **At-a-glance status.** A custom cloud icon and text distinguish checking, syncing, up to date, and errors.
+- **At-a-glance status.** A compact cloud icon uses color for state; hover for status, counts and timestamps.
 - **Two-way synchronization.** Local edits and cloud changes are reconciled by rclone bisync.
 - **Useful detail without the clutter.** Hover for a concise summary. Read transfer detail, estimated pending changes, inventory age and diagnostics with `python3 status.py`.
 - **Quiet background operation.** A systemd user timer checks five minutes after the previous run finishes; overlapping runs are locked out.
 - **One click to your files.** Left-click opens the local folder; right-click opens the folder or Proton Drive on the web.
-- **Designed for Omarchy.** Horizontal bars show icon and status; vertical bars use the compact icon. Original SVG artwork scales cleanly.
+- **Designed for Omarchy.** Horizontal and vertical bars both use the compact icon without text. Original SVG artwork scales cleanly.
 
 This is an independent community integration, not an official Proton application and not affiliated with Proton AG. rclone supplies the Proton Drive backend; this project supplies scheduling and desktop visibility. Sync propagates deletions in both directions. Keep independent backups.
 
@@ -39,10 +39,10 @@ Service installation does not start syncing. Follow the [setup guide](docs/SETUP
 
 | Bar state | Meaning |
 | --- | --- |
-| Mint icon · Proton ✓ | No pending changes at the last successful check |
-| Violet icon · Proton syncing | A scan or transfer is running |
-| Violet icon · ↑ / ↓ counts | Estimated changes waiting; hover for detail |
-| Red icon · Proton error | The latest sync or conflict needs attention |
+| Mint icon | No pending changes at the last successful check |
+| Violet icon | A scan or transfer is running |
+| Violet icon (pending) | Estimated changes waiting; hover for detail |
+| Red icon | The latest sync or conflict needs attention |
 
 The widget reads local state every five seconds. Remote changes are discovered during scheduled syncs, not continuously. Pending counts are estimates, and “up to date” refers to the last check. Larger folders can take longer to scan. There is no telemetry or analytics.
 
@@ -53,6 +53,8 @@ systemctl --user start proton-drive-sync.timer     # Resume checks
 ```
 
 Stopping the timer does not stop an active sync. See [troubleshooting](docs/TROUBLESHOOTING.md) before interrupting one.
+
+When an error is present, right-click → **Debug and explain with AI** opens your default Omarchy coding agent. The prompt requests read-only investigation and a plain-language explanation before proposing changes. The agent may inspect relevant local logs through its configured AI provider; this action does not run until clicked. Configure an installed default agent in Omarchy settings first. Launcher failures produce a desktop notification (`notify-send`).
 
 ## Update and remove
 

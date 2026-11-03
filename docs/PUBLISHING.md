@@ -21,7 +21,7 @@ The repository is private by design. Omaplug is the plugin manager; public disco
 3. Run Python tests and `omarchy plugin validate .`. Review changes, capabilities and third-party dependencies.
 4. When ready, explicitly choose to make the repository public. Private GitHub hosting cannot satisfy the marketplace listing requirement.
 5. Search the catalog to confirm the plugin ID remains available. Review the prepared submission body and check every statement only when true.
-6. Tag the reviewed commit as `v1.1.0`, create release notes from CHANGELOG.md, and submit the exact public repository through the marketplace process. Request `manual-setup` handling because rclone authentication and initial synchronization are explicit steps.
+6. Tag the reviewed commit as `v1.1.1`, create release notes from CHANGELOG.md, and submit the exact public repository through the marketplace process. Request `manual-setup` handling because rclone authentication and initial synchronization are explicit steps.
 7. Wait for automated validation/security checks and maintainer approval. Never describe the plugin as marketplace verified before that process completes.
 
 ## Assets

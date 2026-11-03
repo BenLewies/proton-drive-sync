@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Icon-only bar in both orientations; state details stay in the tooltip.
+- Context menu includes panel padding and borders and fits its action labels.
+- Error-only “Debug and explain with AI” action launches the default Omarchy agent.
+
 ## 1.1.0 — release candidate
 
 First distributable repository, based on Ben Lewies's installed 1.0.0 widget and services.
