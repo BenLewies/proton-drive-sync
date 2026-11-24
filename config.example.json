@@ -1,4 +1,5 @@
 {
   "local_folder": "~/ProtonDrive",
-  "remote": "proton:"
+  "remote": "proton:",
+  "check_login": true
 }

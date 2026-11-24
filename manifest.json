@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "bjl.proton-drive",
   "name": "Proton Drive Sync",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": "Ben Lewies",
   "description": "Your Proton Drive, in view. Two-way folder sync, live progress and clear status in the Omarchy bar.",
   "kinds": [

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Check account access on widget startup and every five minutes, with a manual check and an option to disable automatic checks.
+- Open guided interactive rclone account setup from the widget when sign-in is needed; signing in does not start file synchronization.
+- Distinguish authentication failures from unavailable connections and avoid exposing raw account-check diagnostics.
+- Document the standard Omarchy plugin installation directory and verify native installation with isolated desktop IPC.
+
 ## 1.1.1
 
 - Icon-only bar in both orientations; state details stay in the tooltip.

@@ -11,6 +11,11 @@ BarWidget {
     id: root
     moduleName: "bjl.proton-drive"
     property var status: ({text: "Proton …", detail: "Reading sync status"})
+    Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+    property var account: ({state: "checking", detail: "Checking account access…"})
+    readonly property string accountDetail: strings.t("account." + (account.state || "unavailable"))
+    readonly property string accountAction: account.state === "login_required" || account.state === "not_configured"
+        ? strings.t("action.sign_in") : strings.t("action.account_setup")
     property bool menuOpen: false
     function close() { menuOpen = false }
     function toggle() { menuOpen = !menuOpen }
@@ -46,6 +51,37 @@ BarWidget {
         triggeredOnStart: true
         onTriggered: if (!poll.running) poll.running = true
     }
+    Process {
+        id: accountCheck
+        property bool forceCheck: false
+        command: ["python3", Qt.resolvedUrl("auth.py").toString().replace("file://", "")].concat(forceCheck ? ["--force"] : [])
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { root.account = JSON.parse(text) }
+                catch (e) { root.account = {state: "unavailable", detail: "Could not check account access."} }
+            }
+        }
+        onExited: function(exitCode) {
+            forceCheck = false
+            if (exitCode !== 0) root.account = {state: "unavailable", detail: "Could not check account access."}
+        }
+    }
+    Timer {
+        interval: 300000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: if (!accountCheck.running && !accountSetup.running) accountCheck.running = true
+    }
+    Process {
+        id: accountSetup
+        command: ["omarchy", "launch", "terminal", "python3",
+            Qt.resolvedUrl("auth.py").toString().replace("file://", ""), "--login"]
+        onExited: function(exitCode) {
+            if (exitCode !== 0)
+                Quickshell.execDetached(["notify-send", "Proton Drive Sync", strings.t("account.launch_failed")])
+        }
+    }
     WidgetButton {
         id: button
         anchors.fill: parent
@@ -59,7 +95,7 @@ BarWidget {
             anchors.centerIn: parent
             width: Style.space(20)
             height: width
-            source: Qt.resolvedUrl(root.status.error ? "assets/bar-error.svg"
+            source: Qt.resolvedUrl(root.status.error || root.account.state === "login_required" || root.account.state === "not_configured" ? "assets/bar-error.svg"
                     : root.status.busy ? "assets/bar-syncing.svg"
                     : root.status.synced ? "assets/bar-synced.svg" : "assets/bar-idle.svg")
             sourceSize: Qt.size(40, 40)
@@ -69,7 +105,7 @@ BarWidget {
                     : root.status.synced === true ? "#22c55e"
                     : (bar ? bar.barForeground : Color.foreground)
         active: false
-        tooltipText: "Proton Drive\n" + root.status.detail
+        tooltipText: "Proton Drive\n" + root.accountDetail + "\n\n" + root.status.detail
         // The bar API is supplied dynamically by Omarchy.
         // qmllint disable missing-property
         onTooltipTextChanged: if (tooltipHovered && root.bar) root.bar.showTooltip(button, tooltipText)
@@ -114,6 +150,8 @@ BarWidget {
             Repeater {
                 id: actionRepeater
                 model: [
+                    {label: root.accountAction, action: "login"},
+                    {label: accountCheck.running ? strings.t("action.checking") : strings.t("action.check"), action: "check"},
                     {label: "Open Proton Drive", destination: "https://drive.proton.me"},
                     {label: "Open local folder", destination: (root.status.localFolder || Quickshell.env("HOME") + "/ProtonDrive")}
                 ].concat(root.status.error === true ? [
@@ -125,10 +163,19 @@ BarWidget {
                     text: modelData.label
                     leftAlign: true
                     focusable: true
-                    enabled: modelData.action !== "debug" || !debugAgent.running
+                    enabled: modelData.action === "debug" ? !debugAgent.running
+                        : modelData.action === "check" ? !accountCheck.running
+                        : modelData.action === "login" ? !accountSetup.running : true
                     onClicked: {
                         root.close()
-                        if (modelData.action === "debug") {
+                        if (modelData.action === "login") {
+                            if (!accountSetup.running) accountSetup.running = true
+                        } else if (modelData.action === "check") {
+                            if (!accountCheck.running) {
+                                accountCheck.forceCheck = true
+                                accountCheck.running = true
+                            }
+                        } else if (modelData.action === "debug") {
                             if (root.status.error === true && !debugAgent.running) debugAgent.running = true
                         } else {
                             Quickshell.execDetached(["xdg-open", modelData.destination])

@@ -16,7 +16,7 @@ _No response_
 
 ### Maintainer notes
 
-Independent Proton Drive integration by Ben Lewies, MIT licensed. Includes a Quickshell bar widget and separately installed systemd user service/timer backed by rclone bisync. Manual setup is required: rclone authentication, folder selection, initial synchronization and enabling the timer. Requests filesystem access for the selected sync folder and private state, and network access through rclone. Two-way sync propagates deletions. No telemetry. Preview is an original, labeled interface illustration. This draft is not ready to submit while the repository is private.
+Independent Proton Drive integration by Ben Lewies, MIT licensed. Includes a Quickshell bar widget and separately installed systemd user service/timer backed by rclone bisync. Manual setup is required: rclone authentication, folder selection, initial synchronization and enabling the timer. Requests filesystem access for the selected sync folder and private state, and network access through rclone, including a read-only account access check on widget startup and every five minutes (disabled with `check_login: false`). Interactive account setup opens rclone in a terminal; the plugin does not collect credentials. Two-way sync propagates deletions. No telemetry. Preview is an original, labeled interface illustration. This draft is not ready to submit while the repository is private.
 
 ### Submission checklist
 

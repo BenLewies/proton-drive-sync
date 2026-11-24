@@ -6,12 +6,20 @@ import os
 from pathlib import Path
 
 
-def load():
+def read_config():
     home = Path.home()
     config = Path(os.environ.get('XDG_CONFIG_HOME', home / '.config')) / 'proton-drive-sync/config.json'
     data = json.loads(config.read_text()) if config.exists() else {}
-    if not isinstance(data, dict) or set(data) - {'local_folder', 'remote'}:
-        raise ValueError('Config accepts only local_folder and remote')
+    if not isinstance(data, dict) or set(data) - {'local_folder', 'remote', 'check_login'}:
+        raise ValueError('Config accepts only local_folder, remote and check_login')
+    if not isinstance(data.get('check_login', True), bool):
+        raise ValueError('check_login must be true or false')
+    return data
+
+
+def load():
+    home = Path.home()
+    data = read_config()
     local = data.get('local_folder', str(home / 'ProtonDrive'))
     remote = data.get('remote', 'proton:')
     if not isinstance(local, str) or not local or not Path(local).expanduser().is_absolute():

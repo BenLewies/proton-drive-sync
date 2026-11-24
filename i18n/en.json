@@ -1,0 +1,15 @@
+{
+  "account.checking": "Checking account access…",
+  "account.ready": "Account access verified.",
+  "account.disabled": "Automatic account checks are disabled.",
+  "account.not_configured": "Sign in to Proton Drive with rclone to finish account setup.",
+  "account.login_required": "Account authentication failed. Sign in again with rclone.",
+  "account.unavailable": "Could not verify account access. Check your connection or open account setup.",
+  "account.missing_dependency": "Install rclone to sign in to Proton Drive.",
+  "account.configuration_error": "Check the Proton Drive Sync configuration.",
+  "action.sign_in": "Sign in to Proton Drive…",
+  "action.account_setup": "Proton Drive account setup…",
+  "action.check": "Check account access",
+  "action.checking": "Checking account…",
+  "account.launch_failed": "Could not open account setup. Run rclone config in a terminal."
+}

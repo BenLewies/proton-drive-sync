@@ -1,8 +1,21 @@
 # Setup
 
+## Install the bar plugin first
+
+Use the standard Omarchy installation route (authenticated Git access is required while the repository is private):
+
+```bash
+omarchy plugin add https://github.com/BenLewies/proton-drive-sync --enable
+cd ~/.config/omarchy/plugins/bjl.proton-drive
+```
+
+Omarchy chooses the directory from the root manifest's `bjl.proton-drive` ID. This installs and enables the widget; sync services and account setup remain the explicit steps below. For an existing installation, use `omarchy plugin update bjl.proton-drive` instead of adding it again.
+
 ## 1. Authenticate through rclone
 
 Install the requirements listed in the README using your distribution's package manager, then run:
+
+Right-click the widget and choose **Sign in to Proton Drive…** or **Proton Drive account setup…** to open guided account setup in a terminal. You can also run:
 
 ```bash
 rclone config
@@ -19,9 +32,12 @@ Edit `~/.config/proton-drive-sync/config.json` (or `$XDG_CONFIG_HOME/proton-driv
 ```json
 {
   "local_folder": "~/ProtonDrive",
-  "remote": "proton:"
+  "remote": "proton:",
+  "check_login": true
 }
 ```
+
+`check_login` enables the widget's read-only account check on startup and every five minutes. Set it to `false` to disable automatic checks. **Check account access** in the widget menu performs a manual check regardless. Successful account access does not mean the sync pair has been initialized. If access cannot be verified, check connectivity before changing credentials. Proton Drive must have been opened in a browser at least once so that its encryption keys exist.
 
 Choose an empty, dedicated local folder. For a smaller cloud subtree use a remote such as `proton:Documents`. The runner records the exact pair; changing it after initialization is refused to prevent reusing the wrong bisync inventory. If XDG variables are customized, export the same values into both the desktop session and the systemd user manager before installing/running services. Defaults need no environment changes.
 
