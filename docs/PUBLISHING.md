@@ -1,42 +1,21 @@
-# Omaplug / Omarchy marketplace release preparation
+# ProtonSync marketplace submission
 
-Repository: https://github.com/BenLewies/proton-drive-sync
+**Title** `[Plugin]: ProtonSync`
 
-Plugin ID: `bjl.proton-drive` (retained for existing installations)
+**Body** [Submission draft](MARKETPLACE-SUBMISSION.md)
 
-Name: **Proton Drive Sync**
+**Repository** https://github.com/BenLewies/proton-drive-sync
 
-Category: **Productivity**
+Keep the permanent ID `bjl.proton-drive`. The display name changed in 1.3.0. The Git URL, config paths and systemd unit names remain compatible.
 
-Tags: **bar, quickshell, system**
+## Before publishing
 
-Pitch: **Your drive. Always in view. Two-way Proton Drive folder sync with clear status in your Omarchy bar.**
+1. Run the [contributor checks](../CONTRIBUTING.md). Test a disposable Proton Drive subfolder with a new local folder. Check initial download, both transfer directions, deletion, conflict, interruption and expired credentials. The automated rclone test uses local folders.
+2. Check horizontal and vertical bars, a transparent theme, first-run help and menu actions. The root preview is an illustration with example data. Its editable source is in `assets/preview.svg`.
+3. Review the release diff and repository history for anything private before making it public. Publish the reviewed commit to the default branch only with owner approval. Verify anonymous access to the repository root and check the [registry](https://github.com/omacom/omarchy-plugin-marketplace/blob/main/registry.json) again for ID collisions.
+4. Have the owner confirm all five statements in the draft, including rights to the artwork. Check all five boxes only once confirmed. Review the exact title and completed body with the owner and obtain explicit approval before filing. Preserve the six headings and their order.
+5. Follow the [submission guide](https://github.com/omacom/omarchy-plugin-marketplace/blob/main/SUBMISSION.md). Request `manual-setup` for rclone and the user timer. The package instructions, installer and service controls require maintainer review. Keep the submitted commit unchanged during review.
 
-The repository is private by design. Omaplug is the plugin manager; public discovery comes through the Omarchy marketplace. This preparation does not create a listing or claim verified status.
+If validation fails, correct and edit the existing issue. Approval applies to a specific commit. Use the [verification form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml) for a future update. Listing does not constitute a security audit.
 
-## Release gate
-
-1. Verify the folder/remote configuration on a disposable Proton account or test subtree. Exercise initial download, both transfer directions, deletion, conflict, interruption and authentication expiry. Automated tests do not exercise the live Proton backend.
-2. Check the widget in the actual Omarchy shell at horizontal and vertical layouts. The supplied `preview.png` is a labeled illustration, not a live screenshot. Replace it with a sanitized real screenshot if desired.
-3. Run Python tests and `omarchy plugin validate .`. Review changes, capabilities and third-party dependencies.
-4. When ready, explicitly choose to make the repository public. Private GitHub hosting cannot satisfy the marketplace listing requirement.
-5. Search the catalog to confirm the plugin ID remains available. Review the prepared submission body and check every statement only when true.
-6. Tag the reviewed commit as `v1.2.0`, create release notes from CHANGELOG.md, and submit the exact public repository through the marketplace process. Request `manual-setup` handling because rclone authentication and initial synchronization are explicit steps.
-7. Wait for automated validation/security checks and maintainer approval. Never describe the plugin as marketplace verified before that process completes.
-
-## Assets
-
-- `assets/icon.svg` / `assets/icon.png`: original scalable emblem and 512 px export.
-- `assets/bar-symbolic.svg`: monochrome 24 px cloud + opposing arrows.
-- `assets/bar-{idle,syncing,synced,error}.svg`: status colors used by the widget.
-- `preview.png` / `assets/preview.svg`: 1600×1000 marketplace/README artwork and editable source.
-
-Suggested GitHub topics: `omarchy`, `proton-drive`, `rclone`, `bisync`, `quickshell`, `linux`, `systemd`, `file-sync`.
-
-## Submission draft
-
-Title: `[Plugin]: Proton Drive Sync`
-
-Body: [MARKETPLACE-SUBMISSION.md](MARKETPLACE-SUBMISSION.md)
-
-Current upstream requirements: [publishing guide](https://plugins.omarchy.org/publish.html), [submission guide](https://github.com/omacom/omarchy-plugin-marketplace/blob/main/SUBMISSION.md). Review these again at publication time because marketplace policy can change.
+[Marketplace publishing guide](https://plugins.omarchy.org/publish.html)

@@ -4,22 +4,38 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
     id: root
     moduleName: "bjl.proton-drive"
-    property var status: ({text: "Proton …", detail: "Reading sync status"})
-    Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
-    property var account: ({state: "checking", detail: "Checking account access…"})
+    property var status: ({})
+    Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+    property var account: ({state: "checking"})
     readonly property string accountDetail: strings.t("account." + (account.state || "unavailable"))
     readonly property string accountAction: account.state === "login_required" || account.state === "not_configured"
         ? strings.t("action.sign_in") : strings.t("action.account_setup")
+    readonly property string indicator: status.error || ["login_required", "missing_dependency", "configuration_error"].includes(account.state) ? "error"
+        : status.running ? "syncing"
+        : account.state === "unavailable" || account.state === "not_configured" ? "idle"
+        : status.busy ? "pending" : status.synced ? "synced" : "idle"
+    readonly property bool needsSetup: status.initialized === false && !status.running
+    readonly property string guide: localPath("docs/SETUP.md")
+    function localPath(file: string): string {
+        return decodeURIComponent(Qt.resolvedUrl(file).toString().replace(/^file:\/\//, ""))
+    }
+    function safeDetail(value: string): string {
+        return value.slice(0, 600).replace(/</g, "‹").replace(/>/g, "›")
+    }
+    readonly property string summary: status.failed ? strings.t("status.failed")
+        : status.detail ? safeDetail(status.detail) : strings.t("status.loading")
+    readonly property var fonts: Commons.Style.font
+    readonly property var popupColors: Commons.Color.popups
     property bool menuOpen: false
     function close() { menuOpen = false }
     function toggle() { menuOpen = !menuOpen }
-    readonly property string debugPrompt: "Debug and explain why Proton Drive Sync is in an error state on this Omarchy desktop. "
+    readonly property string debugPrompt: "Debug and explain why ProtonSync is in an error state on this Omarchy desktop. "
         + "Start with read-only inspection of the installed plugin at ~/.config/omarchy/plugins/bjl.proton-drive, "
         + "the proton-drive-sync user service and timer, their recent journal, and the configured sync state directory "
         + "(normally ~/.local/state/proton-drive-sync). The service may still use the original legacy runner. "
@@ -36,17 +52,17 @@ BarWidget {
     }
     Process {
         id: poll
-        command: ["python3", Qt.resolvedUrl("status.py").toString().replace("file://", "")]
+        command: ["python3", root.localPath("status.py")]
         stdout: StdioCollector {
             onStreamFinished: {
                 try { root.status = JSON.parse(text) }
-                catch (e) { root.status = {text: "Proton ?", detail: "Cannot read sync status", error: true} }
+                catch (e) { root.status = {failed: true, error: true} }
             }
         }
     }
     Timer {
         interval: 5000
-        running: true
+        running: !root.underFullscreen
         repeat: true
         triggeredOnStart: true
         onTriggered: if (!poll.running) poll.running = true
@@ -54,7 +70,7 @@ BarWidget {
     Process {
         id: accountCheck
         property bool forceCheck: false
-        command: ["python3", Qt.resolvedUrl("auth.py").toString().replace("file://", "")].concat(forceCheck ? ["--force"] : [])
+        command: ["python3", root.localPath("auth.py")].concat(forceCheck ? ["--force"] : [])
         stdout: StdioCollector {
             onStreamFinished: {
                 try { root.account = JSON.parse(text) }
@@ -76,10 +92,10 @@ BarWidget {
     Process {
         id: accountSetup
         command: ["omarchy", "launch", "terminal", "python3",
-            Qt.resolvedUrl("auth.py").toString().replace("file://", ""), "--login"]
+            root.localPath("auth.py"), "--login"]
         onExited: function(exitCode) {
             if (exitCode !== 0)
-                Quickshell.execDetached(["notify-send", "Proton Drive Sync", strings.t("account.launch_failed")])
+                Quickshell.execDetached(["notify-send", "ProtonSync", strings.t("account.launch_failed")])
         }
     }
     WidgetButton {
@@ -89,23 +105,18 @@ BarWidget {
         text: ""
         hasVisualContent: true
         labelVisible: false
-        fixedWidth: vertical ? barSize : Style.space(20) + scaledHorizontalMargin * 2
+        fixedWidth: vertical ? barSize : Commons.Style.space(22) + scaledHorizontalMargin * 2
         fixedHeight: vertical ? barSize : -1
         Image {
             anchors.centerIn: parent
-            width: Style.space(20)
+            width: Math.min(Commons.Style.space(22), button.barSize)
             height: width
-            source: Qt.resolvedUrl(root.status.error || root.account.state === "login_required" || root.account.state === "not_configured" ? "assets/bar-error.svg"
-                    : root.status.busy ? "assets/bar-syncing.svg"
-                    : root.status.synced ? "assets/bar-synced.svg" : "assets/bar-idle.svg")
-            sourceSize: Qt.size(40, 40)
+            scale: button.pressScale
+            source: Qt.resolvedUrl("assets/bar-" + root.indicator + ".svg")
+            sourceSize: Qt.size(96, 96)
         }
-        foreground: root.status.error === true ? "#ef4444"
-                    : root.status.busy === true ? "#a855f7"
-                    : root.status.synced === true ? "#22c55e"
-                    : (bar ? bar.barForeground : Color.foreground)
-        active: false
-        tooltipText: "Proton Drive\n" + root.accountDetail + "\n\n" + root.status.detail
+        tooltipText: "ProtonSync\n" + root.summary + "\n\n" + root.accountDetail + "\n"
+            + strings.t(root.needsSetup ? "hint.setup" : "hint")
         // The bar API is supplied dynamically by Omarchy.
         // qmllint disable missing-property
         onTooltipTextChanged: if (tooltipHovered && root.bar) root.bar.showTooltip(button, tooltipText)
@@ -113,7 +124,7 @@ BarWidget {
         onPressed: function(mouseButton) {
             if (mouseButton === Qt.RightButton) root.toggle()
             else if (mouseButton === Qt.LeftButton)
-                Quickshell.execDetached(["xdg-open", (root.status.localFolder || Quickshell.env("HOME") + "/ProtonDrive")])
+                Quickshell.execDetached(["xdg-open", root.needsSetup || !root.status.localFolder ? root.guide : root.status.localFolder])
         }
     }
     Process {
@@ -121,8 +132,8 @@ BarWidget {
         command: ["omarchy", "agent", "prompt", root.debugPrompt]
         onExited: function(exitCode) {
             if (exitCode !== 0)
-                Quickshell.execDetached(["notify-send", "Proton Drive Sync",
-                    "Could not launch AI debugging. Check your default coding agent in Omarchy settings."])
+                Quickshell.execDetached(["notify-send", "ProtonSync",
+                    strings.t("debug.failed")])
         }
     }
     KeyboardPanel {
@@ -131,31 +142,59 @@ BarWidget {
         bar: root.bar
         owner: root
         open: root.menuOpen
-        contentWidth: menu.fittedContentWidth(Math.max(Style.space(300), actions.preferredWidth + menu.padding * 2 + Style.space(4)))
+        contentWidth: menu.fittedContentWidth(Math.max(Commons.Style.space(300), actions.preferredWidth + menu.padding * 2 + Commons.Style.space(4)))
         contentHeight: menu.fittedContentHeight(actions.implicitHeight)
         focusTarget: actions
         Column {
             id: actions
             width: parent.width
-            spacing: Style.space(4)
+            spacing: Commons.Style.space(4)
             readonly property real preferredWidth: {
-                var result = 0
-                for (var i = 0; i < actionRepeater.count; i++) {
-                    var item = actionRepeater.itemAt(i)
+                let result = 0
+                for (let i = 0; i < actionRepeater.count; i++) {
+                    const item = actionRepeater.itemAt(i)
                     if (item) result = Math.max(result, item.implicitWidth)
                 }
                 return result
             }
             Keys.onEscapePressed: root.close()
+            Row {
+                spacing: Commons.Style.space(8)
+                Image {
+                    width: Commons.Style.space(24)
+                    height: width
+                    source: Qt.resolvedUrl("assets/bar-" + root.indicator + ".svg")
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    textFormat: Text.PlainText
+                    text: "ProtonSync"
+                    color: root.popupColors.text
+                    font.family: root.fonts.family
+                    font.pixelSize: root.fonts.subtitle
+                    font.bold: true
+                }
+            }
+            Text {
+                width: parent.width
+                textFormat: Text.PlainText
+                text: root.summary + "\n" + root.accountDetail
+                wrapMode: Text.Wrap
+                color: root.popupColors.text
+                font.family: root.fonts.family
+                font.pixelSize: root.fonts.body
+            }
             Repeater {
                 id: actionRepeater
                 model: [
                     {label: root.accountAction, action: "login"},
                     {label: accountCheck.running ? strings.t("action.checking") : strings.t("action.check"), action: "check"},
-                    {label: "Open Proton Drive", destination: "https://drive.proton.me"},
-                    {label: "Open local folder", destination: (root.status.localFolder || Quickshell.env("HOME") + "/ProtonDrive")}
+                    {label: strings.t("action.web"), destination: "https://drive.proton.me"},
+                    root.needsSetup || !root.status.localFolder
+                        ? {label: strings.t("action.setup"), destination: root.guide}
+                        : {label: strings.t("action.local"), destination: root.status.localFolder}
                 ].concat(root.status.error === true ? [
-                    {label: "Debug and explain with AI", action: "debug"}
+                    {label: strings.t("action.debug"), action: "debug"}
                 ] : [])
                 delegate: Button {
                     required property var modelData

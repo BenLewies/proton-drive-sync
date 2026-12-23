@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Ben Lewies
 set -euo pipefail
+umask 077
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 [[ $# == 0 || ( $# == 1 && $1 == --replace ) ]] || { echo 'Usage: ./install-services.sh [--replace]' >&2; exit 2; }
 for cmd in python3 rclone systemctl; do command -v "$cmd" >/dev/null || { echo "Missing dependency: $cmd" >&2; exit 1; }; done
@@ -28,7 +29,7 @@ if [[ ${1:-} == --replace ]]; then
     fi
   done
 fi
-install -d "$lib" "$(dirname -- "$bin")" "$units" "$config"
+mkdir -p -- "$lib" "$(dirname -- "$bin")" "$units" "$config"
 install -m 644 "$root/config.py" "$root/sync.py" "$lib/"
 cat > "$bin" <<'WRAPPER'
 #!/usr/bin/env bash

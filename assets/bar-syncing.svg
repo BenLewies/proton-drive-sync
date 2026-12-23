@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" color="#bba0ff"><title>Proton Drive Sync — syncing</title><path d="M7 16a4 4 0 0 1-.6-7.95A5.7 5.7 0 0 1 17.2 6.5 4.8 4.8 0 0 1 18 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 19v-7m-2.5 2.5L8 12l2.5 2.5M16 12v7m-2.5-2.5L16 19l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+<title>ProtonSync · syncing</title>
+<defs><linearGradient id="syncing" x2="0" y2="1"><stop stop-color="#a892ff"/><stop offset="1" stop-color="#5132cc"/></linearGradient></defs>
+<rect x="2" y="4" width="96" height="95" rx="26" fill="#211a40"/>
+<rect x="3" y="2" width="94" height="91" rx="25" fill="url(#syncing)" stroke="#a892ff" stroke-width="2"/>
+<path d="M11 19Q17 5 31 5H69Q83 5 89 19" fill="none" stroke="white" stroke-opacity=".4" stroke-width="2"/>
+<path fill="white" d="M30 72a16 16 0 0 1-1-32 22 22 0 0 1 43 2 15 15 0 0 1-2 30Z"/>
+<path fill="none" stroke="#211a40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M42 63V42l-8 8m24-10v21l8-8"/>
+</svg>

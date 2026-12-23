@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — release candidate
+
+- Rename the widget to ProtonSync while keeping the existing plugin ID, service names and settings.
+- Distinguish pending, syncing, ready, waiting and error states with different button symbols.
+- Show sync and account details in the menu and open the setup guide on first use.
+- Preserve existing directory permissions during service installation.
+
 ## 1.2.0
 
 - Check account access on widget startup and every five minutes, with a manual check and an option to disable automatic checks.

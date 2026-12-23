@@ -1,4 +1,4 @@
-# Setup
+# ProtonSync setup
 
 ## Install the bar plugin first
 
@@ -13,7 +13,7 @@ Omarchy chooses the directory from the root manifest's `bjl.proton-drive` ID. Th
 
 ## 1. Authenticate through rclone
 
-Install the requirements listed in the README using your distribution's package manager, then run:
+Install the [required packages](../README.md#install) first.
 
 Right-click the widget and choose **Sign in to Proton Drive…** or **Proton Drive account setup…** to open guided account setup in a terminal. You can also run:
 
@@ -58,7 +58,7 @@ systemctl --user enable --now proton-drive-sync.timer
 systemctl --user list-timers proton-drive-sync.timer
 ```
 
-Checks begin about two minutes after timer activation and then five minutes after each run completes. systemd timer accuracy may add delay. User services normally run while your user manager is active; this installer does not enable lingering.
+Checks begin about two minutes after the user manager starts, or immediately if that point has passed and then five minutes after each run completes. systemd timer accuracy may add delay. User services normally run while your user manager is active; this installer does not enable lingering.
 
 ## Migrating the original machine-local version
 
@@ -72,7 +72,7 @@ After preserving the old data, `./install-services.sh --replace` backs up the ol
 
 ## Files and privacy
 
-- `~/.config/proton-drive-sync/config.json`: folder and remote name only.
+- `~/.config/proton-drive-sync/config.json`: folder, remote name and account check preference.
 - `~/.local/state/proton-drive-sync/`: inventory, lock, last result, logs, pair binding and recovery backups (or `$XDG_STATE_HOME/proton-drive-sync`).
 - rclone's own config: account credentials, managed by rclone.
 

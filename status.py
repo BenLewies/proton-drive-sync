@@ -209,13 +209,13 @@ def build(running, result, initialized):
         sections.append('LAST COMPLETED' + (' · ' + timestamp[11:19] if timestamp else '') + '\n' + wrapped(action) + '\n' + wrapped(name))
     if result:
         sections.append(('Last successful sync: ' if result[0] == 0 else 'Last failed sync: ') + time.strftime('%d %b, %H:%M', time.localtime(result[1])))
-    sections.append('Counts refresh as scans complete.\nUnconfirmed moves appear as an addition + deletion.\nClick to open ProtonDrive')
+    sections.append('Counts refresh as scans complete.\nUnconfirmed moves appear as an addition + deletion.\nRight-click for options')
     synced = bool(initialized and not running and not error and result and result[0] == 0 and up == 0 and down == 0)
     if synced:
         sections[0] = 'UP TO DATE\nNo pending changes at the last check.'
     elif not running and not error and up:
         sections[0] = 'CHANGES WAITING\nWill sync at the next scheduled check.'
-    text = 'Proton error' if error else 'Proton syncing' if running else 'Proton ✓' if synced else f'Proton ↑{up if up is not None else "…"} ↓{down if down is not None else "…"}'
+    text = 'ProtonSync error' if error else 'ProtonSync syncing' if running else 'ProtonSync ✓' if synced else f'ProtonSync ↑{up if up is not None else "…"} ↓{down if down is not None else "…"}'
     if conflicts:
         headline = f'Needs attention · {len(conflicts):,} conflicting files'
     elif error:
@@ -251,7 +251,7 @@ def build(running, result, initialized):
         label = 'Last synced' if result[0] == 0 else 'Last attempt'
         concise.append(f'{label} · {date}, ' + time.strftime('%H:%M', stamp))
     return dict(text=text, detail='\n\n'.join(concise), diagnostics='\n\n'.join(sections),
-                error=error, busy=running or bool(up or down), synced=synced, localFolder=str(LOCAL))
+                error=error, initialized=initialized, running=running, busy=running or bool(up or down), synced=synced, localFolder=str(LOCAL))
 
 
 
@@ -289,7 +289,7 @@ def main():
     except (OSError, ValueError):
         problem = 'Cannot read the sync pair binding.'
     if problem:
-        print(json.dumps(dict(text='Proton error', detail=problem, diagnostics=problem,
+        print(json.dumps(dict(text='ProtonSync error', detail=problem, diagnostics=problem,
                               error=True, busy=False, synced=False, localFolder=str(LOCAL))))
     else:
         print(json.dumps(build(running, result, initialized)))

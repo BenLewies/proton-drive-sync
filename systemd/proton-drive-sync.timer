@@ -1,5 +1,5 @@
 [Unit]
-Description=Check Proton Drive for changes every five minutes
+Description=ProtonSync — check Proton Drive for changes every five minutes
 
 [Timer]
 OnStartupSec=2min

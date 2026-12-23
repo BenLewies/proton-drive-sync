@@ -84,7 +84,7 @@ def main():
     try:
         return run('initialize' if args.initialize else 'resume' if args.resume_initialize else 'sync')
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
-        print(f'Proton Drive Sync: {exc}', file=sys.stderr)
+        print(f'ProtonSync: {exc}', file=sys.stderr)
         return 1
 
 if __name__ == '__main__':

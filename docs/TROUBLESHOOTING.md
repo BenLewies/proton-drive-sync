@@ -1,4 +1,4 @@
-# Troubleshooting
+# ProtonSync troubleshooting
 
 | Symptom | Next step |
 | --- | --- |

@@ -6,10 +6,19 @@
   "account.login_required": "Account authentication failed. Sign in again with rclone.",
   "account.unavailable": "Could not verify account access. Check your connection or open account setup.",
   "account.missing_dependency": "Install rclone to sign in to Proton Drive.",
-  "account.configuration_error": "Check the Proton Drive Sync configuration.",
+  "account.configuration_error": "Check the ProtonSync configuration.",
   "action.sign_in": "Sign in to Proton Drive…",
   "action.account_setup": "Proton Drive account setup…",
   "action.check": "Check account access",
   "action.checking": "Checking account…",
-  "account.launch_failed": "Could not open account setup. Run rclone config in a terminal."
+  "account.launch_failed": "Could not open account setup. Run rclone config in a terminal.",
+  "action.web": "Open Proton Drive online",
+  "action.local": "Open local folder",
+  "action.setup": "Open setup guide",
+  "action.debug": "Debug and explain with AI…",
+  "debug.failed": "Could not launch AI debugging. Check your default coding agent in Omarchy settings.",
+  "status.loading": "Reading sync status…",
+  "status.failed": "Cannot read sync status",
+  "hint": "Right-click for options",
+  "hint.setup": "Click for setup · Right-click for options"
 }

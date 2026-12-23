@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+<title>ProtonSync · pending</title>
+<defs><linearGradient id="pending" x2="0" y2="1"><stop stop-color="#ffda80"/><stop offset="1" stop-color="#cd7b16"/></linearGradient></defs>
+<rect x="2" y="4" width="96" height="95" rx="26" fill="#211a40"/>
+<rect x="3" y="2" width="94" height="91" rx="25" fill="url(#pending)" stroke="#ffda80" stroke-width="2"/>
+<path d="M11 19Q17 5 31 5H69Q83 5 89 19" fill="none" stroke="white" stroke-opacity=".4" stroke-width="2"/>
+<path fill="white" d="M30 72a16 16 0 0 1-1-32 22 22 0 0 1 43 2 15 15 0 0 1-2 30Z"/>
+<path fill="none" stroke="#211a40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M50 40v13l10 6"/>
+</svg>

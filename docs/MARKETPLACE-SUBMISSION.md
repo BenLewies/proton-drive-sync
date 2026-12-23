@@ -16,7 +16,9 @@ _No response_
 
 ### Maintainer notes
 
-Independent Proton Drive integration by Ben Lewies, MIT licensed. Includes a Quickshell bar widget and separately installed systemd user service/timer backed by rclone bisync. Manual setup is required: rclone authentication, folder selection, initial synchronization and enabling the timer. Requests filesystem access for the selected sync folder and private state, and network access through rclone, including a read-only account access check on widget startup and every five minutes (disabled with `check_login: false`). Interactive account setup opens rclone in a terminal; the plugin does not collect credentials. Two-way sync propagates deletions. No telemetry. Preview is an original, labeled interface illustration. This draft is not ready to submit while the repository is private.
+ProtonSync is an independent MIT-licensed Omarchy bar widget by Ben Lewies. Please apply `manual-setup`. The repository includes the widget, Python helpers, artwork and optional user service installer. The optional package command in the README requires administrator privileges. The service installer runs as the user and writes a launcher, library, configuration if absent and two systemd user units. Replacing program files requires --replace. Users sign in through rclone, choose a folder pair, initialize with an empty local folder and enable the timer explicitly. rclone bisync propagates edits and deletions in both directions.
+
+The widget reads local inventory and state. It checks remote access via rclone on startup and every five minutes unless check_login is false. Optional AI troubleshooting sends a diagnostic request to the configured agent only when selected. The agent may inspect local logs. No telemetry. The preview is an original illustration with example data.
 
 ### Submission checklist
 

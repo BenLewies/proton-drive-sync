@@ -17,7 +17,7 @@ def check(force=False):
         if not force and not read_config().get('check_login', True):
             return {'state': 'disabled', 'detail': 'Automatic account checks are disabled.'}
     except (OSError, ValueError):
-        return {'state': 'configuration_error', 'detail': 'Check the Proton Drive Sync configuration.'}
+        return {'state': 'configuration_error', 'detail': 'Check the ProtonSync configuration.'}
     if not shutil.which('rclone'):
         return {'state': 'missing_dependency', 'detail': 'Install rclone to sign in to Proton Drive.'}
     # Discard directory names; retain at most 16 KiB of diagnostic text privately
@@ -55,11 +55,11 @@ def login():
     try:
         _, remote, _ = load()
     except (OSError, ValueError):
-        print('Fix the Proton Drive Sync configuration before signing in.')
+        print('Fix the ProtonSync configuration before signing in.')
         input('Press Enter to close. ')
         return 1
     name = remote.split(':', 1)[0]
-    print('Proton Drive Sync — account setup\n')
+    print('ProtonSync — account setup\n')
     print('First open https://drive.proton.me in your browser and sign in once.')
     print('In rclone, create a new remote named ' + ascii(name) + ' using the protondrive backend,')
     print('or edit that existing remote to update your password and current two-factor code.')

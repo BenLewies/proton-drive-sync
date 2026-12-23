@@ -21,7 +21,11 @@ class Installation(unittest.TestCase):
             env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / '.config'), XDG_STATE_HOME=str(home / '.local/state'), PATH=str(stubs) + ':' + os.environ['PATH'])
             def run(script, *args):
                 return subprocess.run(['bash', str(ROOT / script), *args], env=env, capture_output=True, text=True)
+            shared = home / ".local/bin"
+            shared.mkdir(mode=0o750, parents=True)
+            original_mode = shared.stat().st_mode
             result = run('install-services.sh')
+            self.assertEqual(shared.stat().st_mode, original_mode)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn('enable', (home / 'calls').read_text())
             self.assertNotIn('start', (home / 'calls').read_text())

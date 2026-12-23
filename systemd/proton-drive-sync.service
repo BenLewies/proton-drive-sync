@@ -1,5 +1,5 @@
 [Unit]
-Description=Proton Drive Sync — two-way folder synchronization
+Description=ProtonSync — two-way folder synchronization
 
 [Service]
 Type=oneshot
