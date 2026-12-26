@@ -51,6 +51,7 @@ BarWidget {
     IpcHandler {
         target: "bjl.proton-drive"
         function statusText(): string { return JSON.stringify(root.status) }
+        function accountActionText(): string { return root.accountAction }
         function toggleMenu(): void { root.toggle() }
     }
     Process {
