@@ -17,7 +17,7 @@ You need Omarchy with Quickshell and the plugin CLI (tested on 4.6.1), Git, Bash
 
 To install missing packages, run `omarchy pkg add git python python-gobject gtk4 rclone xdg-utils libnotify`. Omarchy may ask for administrator access for this package installation. The widget uses `notify-send` for launch errors.
 
-**1. Add the widget.** Git needs repository access while the project is private. Already installed? See [Update](#update).
+**1. Add the widget.** Already installed? See [Update](#update).
 
 ```bash
 omarchy plugin add https://github.com/BenLewies/proton-drive-sync --enable
@@ -96,7 +96,7 @@ cd ~/.config/omarchy/plugins/bjl.proton-drive
 
 If you previously had scheduled sync running, resume with `systemctl --user start proton-drive-sync.timer`.
 
-## Uninstall and remove
+## Removal
 
 If you installed the service, wait for sync to finish and remove the service **before** the widget. Skip this block for widget-only installs.
 

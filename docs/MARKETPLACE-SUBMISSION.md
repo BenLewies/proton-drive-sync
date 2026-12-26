@@ -16,9 +16,11 @@ _No response_
 
 ### Maintainer notes
 
-ProtonSync is an independent MIT-licensed Omarchy bar widget by Ben Lewies. Please apply `manual-setup`. The repository includes the widget, Python helpers, artwork and optional user service installer. The optional package command in the README requires administrator privileges. The service installer runs as the user and writes a launcher, library, configuration if absent and two systemd user units. Replacing program files requires --replace. The GTK 4 sign-in window uses python-gobject and verifies credentials through rclone before writing the verified session to the user’s rclone configuration. Users sign in, choose a folder pair, initialize with an empty local folder and enable the timer explicitly. rclone bisync propagates edits and deletions in both directions.
+ProtonSync 1.4.1 is an independent MIT-licensed bar widget for two-way Proton Drive sync. Please apply `manual-setup`. Users connect through a GTK 4 sign-in window, choose folders, initialize an empty local folder and enable a systemd user timer. Sync propagates deletions both ways.
 
-The widget reads local inventory and state. It checks remote access via rclone on startup and every five minutes unless check_login is false. Optional AI troubleshooting sends a diagnostic request to the configured agent only when selected. The agent may inspect local logs. No telemetry. The preview is an original illustration with example data.
+The sign-in window verifies access through rclone before saving the login and preserves existing automatic two-factor authentication. The widget checks access on startup and every five minutes unless `check_login` is false. The service installer runs as the user and requires `--replace` to replace program files. Installing missing system packages may require administrator access.
+
+Optional AI troubleshooting runs only when selected and may share log excerpts with the configured provider. No telemetry. The preview uses original artwork and example data.
 
 ### Submission checklist
 

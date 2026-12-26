@@ -2,7 +2,7 @@
 
 ## Install the bar plugin first
 
-Use the standard Omarchy installation route (authenticated Git access is required while the repository is private):
+Use the standard Omarchy installation route:
 
 ```bash
 omarchy plugin add https://github.com/BenLewies/proton-drive-sync --enable
