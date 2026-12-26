@@ -28,4 +28,5 @@ assert 0 < int.from_bytes(data[16:20]) * int.from_bytes(data[20:24]) <= 40_000_0
 button = (root / 'assets/bar-syncing.svg').read_text()
 assert (root / 'assets/icon.svg').read_text() == button
 assert button.split('</title>', 1)[1].split('</svg>', 1)[0].strip() in (root / 'assets/preview.svg').read_text()
+assert (root / 'assets/preview.svg').read_text().count('xlink:href="#desktop-button"') == 2
 print('Package, manifest, license and assets OK')
