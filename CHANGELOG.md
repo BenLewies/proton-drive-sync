@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Review the selected folders and confirm an initial download or two-way sync from the bar. Scheduling is optional. rclone is still required.
+
 ## 1.4.1
 
 - Reconnect with automatic two-factor authentication and keep saved mailbox settings.

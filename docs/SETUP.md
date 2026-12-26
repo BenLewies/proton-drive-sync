@@ -25,7 +25,15 @@ Click the cloud button. Enter your Proton email and password, add a two-factor c
 
 ## 2. Choose the sync pair
 
-Run `./install-services.sh` from the plugin directory. It installs a runner in `~/.local/bin`, Python files in `~/.local/lib/proton-drive-sync`, and two systemd user units. It creates a private config file only if one is absent and never enables the timer automatically.
+For on-demand sync, the default pair needs no configuration file. To customize it,
+create the configuration directory and copy `config.example.json` to the location
+below only if the file is absent. After editing, choose **Review first download…**
+from the cloud menu. Subsequent runs use **Sync now…**. Both require typing
+`YES` in a terminal. Skip steps 3 and 4 for this mode. For interrupted initial
+downloads, follow the recovery instructions in step 3 with `python3 sync.py`
+in place of the installed launcher.
+
+For scheduled sync only, run `./install-services.sh` from the plugin directory. It installs a runner in `~/.local/bin`, Python files in `~/.local/lib/proton-drive-sync`, and two systemd user units. It creates a private config file only if one is absent and never enables the timer automatically.
 
 Edit `~/.config/proton-drive-sync/config.json` (or `$XDG_CONFIG_HOME/proton-drive-sync/config.json`):
 

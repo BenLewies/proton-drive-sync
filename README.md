@@ -13,7 +13,7 @@
 
 ## Install
 
-You need Omarchy with Quickshell and the plugin CLI (tested on 4.6.1), Git, Bash, Python 3.11+, systemd user services, rclone with Proton Drive and bisync support, and xdg-utils. The repository includes the widget, artwork, Python helpers, installer and service files. The sign-in window uses GTK 4 and python-gobject. No pip packages or separate sync scripts are needed.
+You need Omarchy with Quickshell and the plugin CLI (tested on 4.6.1), Git, Bash, Python 3.11+, rclone with Proton Drive and bisync support, and xdg-utils. Scheduled sync also requires systemd user services. The repository includes the widget, artwork, Python helpers, installer and service files. The sign-in window uses GTK 4 and python-gobject. No pip packages or separate sync scripts are needed.
 
 To install missing packages, run `omarchy pkg add git python python-gobject gtk4 rclone xdg-utils libnotify`. Omarchy may ask for administrator access for this package installation. The widget uses `notify-send` for launch errors.
 
@@ -29,7 +29,16 @@ The button can check account access immediately. File sync starts only after you
 
 New to Proton Drive? [Open it in your browser](https://drive.proton.me) once first. To renew a session, right-click the cloud and select **Reconnect Proton Drive…**. [More sign-in options](docs/SETUP.md#1-sign-in)
 
-**3. Install the user service and choose folders.**
+**3. Sync on demand.** Right-click the cloud and choose **Review first download…**.
+The terminal shows both paths. The default downloads **all of** `proton:` to
+`~/ProtonDrive`. Press Enter to cancel or type `YES` to proceed. For a smaller
+folder, [configure the pair](docs/SETUP.md#2-choose-the-sync-pair) first.
+After the download, use **Sync now…** to review and confirm each two-way run.
+No service installation is needed for this mode. Keep the terminal open until the run ends.
+
+### Optional scheduled sync
+
+**Install the user service and choose folders.**
 
 ```bash
 cd ~/.config/omarchy/plugins/bjl.proton-drive
@@ -38,7 +47,7 @@ cd ~/.config/omarchy/plugins/bjl.proton-drive
 
 Open `~/.config/proton-drive-sync/config.json` before continuing. The default pairs **all of** `proton:` with `~/ProtonDrive`. To try one existing cloud folder, change `remote` to a path such as `proton:SyncTest`. Use an empty or new local folder. [See the full configuration and migration guide](docs/SETUP.md).
 
-**4. Download the first copy.** Leave both folders unchanged until the command finishes.
+**Download the first copy if you have not already initialized this pair.** Leave both folders unchanged until the command finishes.
 
 ```bash
 ~/.local/bin/proton-drive-sync --initialize
@@ -63,7 +72,7 @@ systemctl --user list-timers proton-drive-sync.timer
 | <img src="assets/bar-synced.svg" width="28" alt="Check mark"> | The last successful check found no pending changes. |
 | <img src="assets/bar-error.svg" width="28" alt="Exclamation mark"> | A sync, conflict, sign-in or configuration issue needs attention. [Troubleshoot](docs/TROUBLESHOOTING.md). |
 
-The widget reads local status every five seconds while the bar is uncovered. Cloud changes appear during sync runs. The timer normally waits five minutes after each run finishes. Pausing the timer leaves any active run alone.
+The widget reads local status every five seconds while the bar is uncovered. Cloud changes appear during sync runs. For scheduled installations, the timer normally waits five minutes after each run finishes. Pausing the timer leaves any active run alone.
 
 ```bash
 systemctl --user start proton-drive-sync.service  # Sync now

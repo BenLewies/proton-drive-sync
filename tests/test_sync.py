@@ -32,6 +32,26 @@ class SyncTests(unittest.TestCase):
         self.mock = self.proc.start()
         self.addCleanup(self.proc.stop)
 
+    def test_declined_first_download_leaves_pair_unbound(self):
+        with patch('builtins.input', return_value=''), patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(sync.run('initialize', confirm=True), 0)
+        self.assertIn('proton:', output.getvalue())
+        self.assertIn(str(self.local), output.getvalue())
+        self.assertFalse(self.local.exists())
+        self.assertFalse((self.state / 'pair.json').exists())
+        self.mock.assert_not_called()
+
+    def test_manual_runs_without_services(self):
+        with patch('builtins.input', side_effect=['YES', 'no', 'YES']), patch('sys.stdout', new_callable=io.StringIO):
+            sync.run('initialize', confirm=True)
+            self.mock.reset_mock()
+            sync.run('sync', confirm=True)
+            self.mock.assert_not_called()
+            sync.run('sync', confirm=True)
+        self.mock.assert_called_once()
+        self.assertEqual(self.mock.call_args.args[0][:2], ['rclone', 'bisync'])
+        self.assertFalse((self.home / '.config/systemd').exists())
+
     def test_uninitialized_does_not_call_rclone(self):
         with self.assertRaisesRegex(ValueError, 'initialize'):
             sync.run('sync')

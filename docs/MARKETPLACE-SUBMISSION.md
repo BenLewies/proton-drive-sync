@@ -16,7 +16,7 @@ _No response_
 
 ### Maintainer notes
 
-ProtonSync 1.4.1 is an independent MIT-licensed bar widget for two-way Proton Drive sync. Please apply `manual-setup`. Users connect through a GTK 4 sign-in window, choose folders, initialize an empty local folder and enable a systemd user timer. Sync propagates deletions both ways.
+ProtonSync 1.5.0 is an independent MIT-licensed bar widget for two-way Proton Drive sync. The plugin requires rclone with Proton Drive and bisync support. Users sign in, review both folders and confirm each on-demand run from the widget. Scheduled sync is optional. Please assess whether the rclone prerequisite requires manual setup. Sync propagates deletions both ways.
 
 The sign-in window verifies access through rclone before saving the login and preserves existing automatic two-factor authentication. The widget checks access on startup and every five minutes unless `check_login` is false. The service installer runs as the user and requires `--replace` to replace program files. Installing missing system packages may require administrator access.
 

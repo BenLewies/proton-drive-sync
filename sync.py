@@ -20,8 +20,21 @@ def atomic(path, value):
     temporary.replace(path)
 
 
-def run(mode):
+def run(mode, *, confirm=False):
     local, remote, state = load()
+    # An unattended confirmation prompt must never block a scheduled run.
+    if confirm:
+        print('ProtonSync — one run only. No timer will be installed or enabled.')
+        print('Local folder:', ascii(str(local)))
+        print('Remote:', ascii(remote))
+        if mode == 'initialize':
+            print('Download the entire selected remote into an empty local folder.')
+            print('Leave both folders unchanged until the download finishes.')
+        else:
+            print('Changes and deletions propagate in BOTH directions. Keep a backup.')
+        if input('Type YES to continue, or press Enter to cancel: ') != 'YES':
+            print('Cancelled.')
+            return 0
     os.umask(0o077)
     state.mkdir(parents=True, exist_ok=True)
     with (state / 'run.lock').open('a') as lock:
@@ -44,6 +57,8 @@ def run(mode):
             raise ValueError('Run --initialize first, with an empty local folder.')
         if mode == 'resume' and not binding.exists():
             raise ValueError('No interrupted initialization to resume.')
+        if confirm and mode == 'initialize' and binding.exists():
+            raise ValueError('Previous initialization incomplete. Follow docs/SETUP.md before resuming.')
         if mode == 'initialize':
             local.mkdir(parents=True, exist_ok=True)
             if any(local.iterdir()):
@@ -68,6 +83,8 @@ def run(mode):
             code = subprocess.run(args, check=False).returncode
             if code == 0:
                 marker.touch()
+            if confirm:
+                print('Sync complete.' if code == 0 else f'Sync failed (exit {code}). See docs/TROUBLESHOOTING.md.')
             return code
         finally:
             atomic(state / 'last-result', f'{code} {int(time.time())}\n')
@@ -78,11 +95,16 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--initialize', action='store_true', help='Download cloud contents into an empty local folder and establish a baseline')
     group.add_argument('--resume-initialize', action='store_true', help='Resume an interrupted initial download, preferring cloud versions')
+    parser.add_argument('--confirm', action='store_true', help='Show the pair and require explicit approval in a terminal')
     args = parser.parse_args()
+    if args.confirm and args.resume_initialize:
+        parser.error('Follow docs/SETUP.md to resume an interrupted download')
     # Let finally record an interrupted run when systemd stops the process group.
     signal.signal(signal.SIGTERM, lambda number, frame: sys.exit(128 + number))
     try:
-        return run('initialize' if args.initialize else 'resume' if args.resume_initialize else 'sync')
+        return run('initialize' if args.initialize else 'resume' if args.resume_initialize else 'sync', confirm=args.confirm)
+    except EOFError:
+        return 1
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f'ProtonSync: {exc}', file=sys.stderr)
         return 1

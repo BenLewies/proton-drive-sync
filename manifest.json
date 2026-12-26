@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "bjl.proton-drive",
   "name": "ProtonSync",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "author": "Ben Lewies",
   "license": "MIT",
   "description": "Sync a local folder with Proton Drive and check progress, pending changes and account access from the Omarchy bar.",

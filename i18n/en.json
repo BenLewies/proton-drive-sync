@@ -15,6 +15,8 @@
   "account.launch_failed": "Could not open sign-in. Check that Python, GTK 4 and python-gobject are installed.",
   "action.web": "Open Proton Drive online",
   "action.local": "Open local folder",
+  "action.initialize": "Review first download…",
+  "action.sync": "Sync now…",
   "action.setup": "Open setup guide",
   "action.debug": "Debug and explain with AI…",
   "debug.failed": "Could not launch AI debugging. Check your default coding agent in Omarchy settings.",

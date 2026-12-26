@@ -206,7 +206,11 @@ BarWidget {
                     root.needsSetup || !root.status.localFolder
                         ? {label: strings.t("action.setup"), destination: root.guide}
                         : {label: strings.t("action.local"), destination: root.status.localFolder}
-                ].concat(root.status.error === true ? [
+                ].concat(root.account.state === "ready" && !root.status.running
+                          && typeof root.status.initialized === "boolean" ? [
+                    {label: strings.t(root.status.initialized ? "action.sync" : "action.initialize"),
+                     action: "sync", initialize: !root.status.initialized}
+                ] : []).concat(root.status.error === true ? [
                     {label: strings.t("action.debug"), action: "debug"}
                 ] : [])
                 delegate: Button {
@@ -227,6 +231,10 @@ BarWidget {
                                 accountCheck.forceCheck = true
                                 accountCheck.running = true
                             }
+                        } else if (modelData.action === "sync") {
+                            Quickshell.execDetached(["omarchy", "launch", "terminal", "--hold", "-e",
+                                "python3", root.localPath("sync.py"), "--confirm"]
+                                .concat(modelData.initialize ? ["--initialize"] : []))
                         } else if (modelData.action === "debug") {
                             if (root.status.error === true && !debugAgent.running) debugAgent.running = true
                         } else {
