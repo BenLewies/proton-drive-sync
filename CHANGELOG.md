@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — release candidate
+
+- Sign in from the bar with a desktop form and inline feedback.
+- Verify the login before saving, preserve existing folder settings and refresh account status on success.
+- Keep advanced rclone options available for custom configurations.
+
 ## 1.3.0 — release candidate
 
 - Rename the widget to ProtonSync while keeping the existing plugin ID, service names and settings.

@@ -59,7 +59,7 @@ esac
             installed = home / '.config/omarchy/plugins/bjl.proton-drive'
             manifest = json.loads((installed / 'manifest.json').read_text())
             self.assertTrue((installed / manifest['entryPoints']['barWidget']).is_file())
-            for name in ('status.py', 'config.py', 'auth.py', 'install-services.sh',
+            for name in ('status.py', 'config.py', 'auth.py', 'account.py', 'signin.py', 'install-services.sh',
                          'uninstall-services.sh', 'systemd/proton-drive-sync.service',
                          'systemd/proton-drive-sync.timer', 'assets/bar-synced.svg', 'i18n/en.json'):
                 self.assertTrue((installed / name).is_file(), name)

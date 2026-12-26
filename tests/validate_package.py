@@ -17,7 +17,7 @@ assert m['name'] == m['barWidget']['displayName'] == 'ProtonSync'
 assert m['license'] == 'MIT'
 assert len(list(root.glob('preview.*'))) == 1
 assert not any(p.is_symlink() for p in root.rglob('*') if '.git' not in p.parts)
-for name in ['README.md', 'auth.py', 'status.py', 'sync.py', 'config.py',
+for name in ['README.md', 'auth.py', 'account.py', 'signin.py', 'status.py', 'sync.py', 'config.py',
              'config.example.json', 'docs/SETUP.md', 'i18n/en.json', 'assets/icon.png',
              'systemd/proton-drive-sync.service', 'systemd/proton-drive-sync.timer']:
     assert (root / name).is_file(), name

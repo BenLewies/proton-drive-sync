@@ -14,12 +14,15 @@ BarWidget {
     Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
     property var account: ({state: "checking"})
     readonly property string accountDetail: strings.t("account." + (account.state || "unavailable"))
-    readonly property string accountAction: account.state === "login_required" || account.state === "not_configured"
-        ? strings.t("action.sign_in") : strings.t("action.account_setup")
+    readonly property bool signInNeeded: account.state === "not_configured" || account.state === "login_required"
+    readonly property string accountAction: account.state === "missing_dependency" ? strings.t("action.install")
+        : account.state === "ready" ? strings.t("action.account_setup") : strings.t("action.sign_in")
     readonly property string indicator: status.error || ["login_required", "missing_dependency", "configuration_error"].includes(account.state) ? "error"
         : status.running ? "syncing"
         : account.state === "unavailable" || account.state === "not_configured" ? "idle"
         : status.busy ? "pending" : status.synced ? "synced" : "idle"
+    readonly property bool promptLogin: signInNeeded || account.state === "missing_dependency"
+        || (needsSetup && account.state === "checking")
     readonly property bool needsSetup: status.initialized === false && !status.running
     readonly property string guide: localPath("docs/SETUP.md")
     function localPath(file: string): string {
@@ -91,11 +94,18 @@ BarWidget {
     }
     Process {
         id: accountSetup
-        command: ["omarchy", "launch", "terminal", "python3",
-            root.localPath("auth.py"), "--login"]
+        command: ["python3", root.localPath("signin.py")]
         onExited: function(exitCode) {
-            if (exitCode !== 0)
+            if (exitCode === 0) {
+                if (!accountCheck.running) {
+                    accountCheck.forceCheck = true
+                    accountCheck.running = true
+                }
+            } else if (exitCode === 2) {
+                Quickshell.execDetached(["omarchy", "launch", "terminal", "python3", root.localPath("auth.py"), "--login"])
+            } else if (exitCode !== 3) {
                 Quickshell.execDetached(["notify-send", "ProtonSync", strings.t("account.launch_failed")])
+            }
         }
     }
     WidgetButton {
@@ -116,14 +126,16 @@ BarWidget {
             sourceSize: Qt.size(96, 96)
         }
         tooltipText: "ProtonSync\n" + root.summary + "\n\n" + root.accountDetail + "\n"
-            + strings.t(root.needsSetup ? "hint.setup" : "hint")
+            + strings.t(root.promptLogin ? "hint.login" : root.needsSetup ? "hint.setup" : "hint")
         // The bar API is supplied dynamically by Omarchy.
         // qmllint disable missing-property
         onTooltipTextChanged: if (tooltipHovered && root.bar) root.bar.showTooltip(button, tooltipText)
         // qmllint enable missing-property
         onPressed: function(mouseButton) {
             if (mouseButton === Qt.RightButton) root.toggle()
-            else if (mouseButton === Qt.LeftButton)
+            else if (mouseButton === Qt.LeftButton && root.promptLogin) {
+                if (!accountSetup.running) accountSetup.running = true
+            } else if (mouseButton === Qt.LeftButton)
                 Quickshell.execDetached(["xdg-open", root.needsSetup || !root.status.localFolder ? root.guide : root.status.localFolder])
         }
     }
@@ -178,7 +190,7 @@ BarWidget {
             Text {
                 width: parent.width
                 textFormat: Text.PlainText
-                text: root.summary + "\n" + root.accountDetail
+                text: root.signInNeeded ? root.accountDetail : root.summary + "\n" + root.accountDetail
                 wrapMode: Text.Wrap
                 color: root.popupColors.text
                 font.family: root.fonts.family
@@ -203,10 +215,10 @@ BarWidget {
                     leftAlign: true
                     focusable: true
                     enabled: modelData.action === "debug" ? !debugAgent.running
-                        : modelData.action === "check" ? !accountCheck.running
+                        : modelData.action === "check" ? !accountCheck.running && !accountSetup.running
                         : modelData.action === "login" ? !accountSetup.running : true
                     onClicked: {
-                        root.close()
+                        if (modelData.action !== "check") root.close()
                         if (modelData.action === "login") {
                             if (!accountSetup.running) accountSetup.running = true
                         } else if (modelData.action === "check") {

@@ -13,9 +13,9 @@
 
 ## Install
 
-You need Omarchy with Quickshell and the plugin CLI (tested on 4.6.1), Git, Bash, Python 3.11+, systemd user services, rclone with Proton Drive and bisync support, and xdg-utils. The repository includes the widget, artwork, Python helpers, installer and service files. No pip packages or separate sync scripts are needed.
+You need Omarchy with Quickshell and the plugin CLI (tested on 4.6.1), Git, Bash, Python 3.11+, systemd user services, rclone with Proton Drive and bisync support, and xdg-utils. The repository includes the widget, artwork, Python helpers, installer and service files. The sign-in window uses GTK 4 and python-gobject. No pip packages or separate sync scripts are needed.
 
-To install missing packages, run `omarchy pkg add git python rclone xdg-utils libnotify`. Omarchy may ask for administrator access for this package installation. The widget uses `notify-send` for launch errors.
+To install missing packages, run `omarchy pkg add git python python-gobject gtk4 rclone xdg-utils libnotify`. Omarchy may ask for administrator access for this package installation. The widget uses `notify-send` for launch errors.
 
 **1. Add the widget.** Git needs repository access while the project is private. Already installed? See [Update](#update).
 
@@ -25,7 +25,9 @@ omarchy plugin add https://github.com/BenLewies/proton-drive-sync --enable
 
 The button can check account access immediately. File sync starts only after you set it up.
 
-**2. Connect your account.** Open [Proton Drive](https://drive.proton.me) once in a browser. Right-click the button and select **Sign in to Proton Drive…** or **Proton Drive account setup…**. In rclone, create a remote named `proton` with the `protondrive` backend. Enter credentials only in rclone. Quit its menu, then choose **Check account access**.
+**2. Sign in.** Click the cloud button and enter your Proton email and password. If you use two-factor authentication, add the six-digit code from your authenticator. Choose **Sign in**. When you see **Proton Drive connected**, continue below.
+
+New to Proton Drive? [Open it in your browser](https://drive.proton.me) once first. To renew a session, right-click the cloud and select **Reconnect Proton Drive…**. [More sign-in options](docs/SETUP.md#1-sign-in)
 
 **3. Install the user service and choose folders.**
 
@@ -51,7 +53,7 @@ systemctl --user list-timers proton-drive-sync.timer
 
 ## Using the button
 
-**Hover** for status and estimated changes. **Click** to open the local folder, or the setup guide before initialization. **Right-click** for the menu, including the online drive and account controls. **Esc** closes it.
+**Hover** for status and estimated changes. **Click** to sign in when prompted, open setup before initialization or open your synced folder. **Right-click** for the menu, including the online drive and account controls. **Esc** closes it.
 
 | Button | What it means |
 | --- | --- |
@@ -73,7 +75,7 @@ For detailed transfer activity, run `python3 ~/.config/omarchy/plugins/bjl.proto
 
 ## Privacy and network access
 
-- Like other Omarchy plugins, ProtonSync runs unsandboxed as your user. rclone manages credentials. There is no telemetry.
+- Like other Omarchy plugins, ProtonSync runs unsandboxed as your user. The local sign-in window verifies your account through rclone and saves the verified login in your rclone configuration. [How credentials are handled](SECURITY.md). There is no telemetry.
 - On startup and every five minutes, the widget asks rclone to list the configured remote to verify access. It discards the listing and times out after 25 seconds. Set `"check_login": false` in the config to stop automatic account checks. Manual checks and scheduled file sync remain independent.
 - **Debug and explain with AI…** appears on sync errors. Selecting it launches your configured Omarchy coding agent with a request for read-only diagnosis. Your AI provider may receive local log excerpts and paths. The agent is optional. [Manual troubleshooting](docs/TROUBLESHOOTING.md) works without it.
 

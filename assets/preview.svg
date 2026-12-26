@@ -19,7 +19,7 @@
 <text x="809" y="304" font-family="Noto Sans" font-weight="500" font-size="29" fill="#f6f5ff">Syncing…</text>
 <text x="809" y="358" font-family="Noto Sans" font-weight="500" font-size="26" fill="#e0dcf8">Last synced · Today, 09:38</text>
 <text x="809" y="397" font-family="Noto Sans" font-weight="500" font-size="26" fill="#e0dcf8">Account access verified.</text>
-<rect x="797" y="430" width="502" height="56" rx="10" fill="#292941"/><text x="820" y="468" font-family="Noto Sans" font-weight="500" font-size="26" fill="#faf9ff">Proton Drive account setup…</text>
+<rect x="797" y="430" width="502" height="56" rx="10" fill="#292941"/><text x="820" y="468" font-family="Noto Sans" font-weight="500" font-size="26" fill="#faf9ff">Reconnect Proton Drive…</text>
 <rect x="797" y="494" width="502" height="56" rx="10" fill="#292941"/><text x="820" y="532" font-family="Noto Sans" font-weight="500" font-size="26" fill="#faf9ff">Check account access</text>
 <rect x="797" y="558" width="502" height="56" rx="10" fill="#292941"/><text x="820" y="596" font-family="Noto Sans" font-weight="500" font-size="26" fill="#faf9ff">Open Proton Drive online</text>
 <rect x="797" y="622" width="502" height="56" rx="10" fill="#5944ab"/><text x="820" y="660" font-family="Noto Sans" font-weight="500" font-size="26" fill="#faf9ff">Open local folder</text>

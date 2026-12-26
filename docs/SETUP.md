@@ -11,17 +11,16 @@ cd ~/.config/omarchy/plugins/bjl.proton-drive
 
 Omarchy chooses the directory from the root manifest's `bjl.proton-drive` ID. This installs and enables the widget; sync services and account setup remain the explicit steps below. For an existing installation, use `omarchy plugin update bjl.proton-drive` instead of adding it again.
 
-## 1. Authenticate through rclone
+## 1. Sign in
 
-Install the [required packages](../README.md#install) first.
+Click the cloud button. Enter your Proton email and password, add a two-factor code if you use one, and choose **Sign in**. ProtonSync checks your login before saving it. You can close the window without starting a sync.
 
-Right-click the widget and choose **Sign in to Proton Drive…** or **Proton Drive account setup…** to open guided account setup in a terminal. You can also run:
+- **New to Proton Drive?** [Open Proton Drive](https://drive.proton.me) in your browser once to create your keys.
+- **Two passwords?** Open **More options** and enter your separate mailbox password.
+- **Session expired?** Choose **Reconnect Proton Drive…** from the right-click menu. The account name stays fixed to protect your existing folder.
+- **Custom rclone setup?** Use **More options → Manage accounts in rclone…** or run `rclone config`. Use this for encrypted configuration files, linked files and stored authenticator secrets. Without GTK 4 or python-gobject the terminal opens instead. Choose the Proton Drive backend and the remote name `proton` unless you changed it in the config. Select **Check account access** when finished.
 
-```bash
-rclone config
-```
-
-Create a remote named `proton` using the Proton Drive backend. Enter authentication details only into rclone's interactive prompts. This plugin does not collect passwords. See the [rclone Proton Drive documentation](https://rclone.org/protondrive/) for backend limitations and authentication details. Verify access with `rclone lsd proton:`.
+[Proton Drive backend information](https://rclone.org/protondrive/) · [Credential handling](../SECURITY.md)
 
 ## 2. Choose the sync pair
 

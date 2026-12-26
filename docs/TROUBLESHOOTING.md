@@ -5,7 +5,7 @@
 | Initial sync required | Complete `--initialize`, then enable the timer. |
 | Cannot read sync status | Validate the config JSON and run `python3 status.py` from the plugin folder for the error. |
 | Last sync failed | Inspect `journalctl --user -u proton-drive-sync.service -n 60` and the state directory's `progress.jsonl`. |
-| Authentication failure | Right-click → **Sign in to Proton Drive…** to open interactive rclone setup, then choose **Check account access**. |
+| Authentication failure | Click the button to sign in again. Use a fresh authenticator code and check **More options** if you use a separate mailbox password. |
 | Account access unavailable | Check connectivity and retry **Check account access**. A timeout or network error does not establish that you are signed out. |
 | Automatic account checks disabled | Set `"check_login": true` in the plugin config, or use **Check account access** manually. |
 | Counts unavailable | Inventories may not be complete yet, or the local folder is unavailable. Do not force a resync. |
