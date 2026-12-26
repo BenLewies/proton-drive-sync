@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+
+- Reconnect with automatic two-factor authentication and keep saved mailbox settings.
+- Allow a one-time code under More options without replacing the saved authenticator.
+
 ## 1.4.0 — release candidate
 
 - Sign in from the bar with a desktop form and inline feedback.

@@ -8,6 +8,6 @@ There is no telemetry. The web action opens `https://drive.proton.me` in the def
 
 ## Sign-in
 
-The GTK window receives credentials locally. It passes passwords to `rclone obscure -` through standard input and verifies access with a temporary private rclone configuration. The one-time code is removed before saving. rclone stores reversible password obscuration and session tokens. Protect your rclone config as you would your password. The desktop bar receives only status information.
+The GTK window receives credentials locally. It passes passwords to `rclone obscure -` through standard input and verifies access with a temporary private rclone configuration. The one-time code is removed before saving. If rclone already has an authenticator key, it generates the code locally. ProtonSync preserves that key on reconnect. rclone stores reversible password obscuration and session tokens. Protect your rclone config as you would your password. The desktop bar receives only status information.
 
 The window updates the selected Proton Drive section after a successful login. It refuses a different username for an existing remote. For encrypted or linked configuration files, use rclone directly. Avoid editing your configuration during sign-in. Connecting does not initialize a sync or start the timer. Existing scheduled syncs can use the new session.

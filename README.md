@@ -25,7 +25,7 @@ omarchy plugin add https://github.com/BenLewies/proton-drive-sync --enable
 
 The button can check account access immediately. File sync starts only after you set it up.
 
-**2. Sign in.** Click the cloud button and enter your Proton email and password. If you use two-factor authentication, add the six-digit code from your authenticator. Choose **Sign in**. When you see **Proton Drive connected**, continue below.
+**2. Sign in.** Click the cloud button and enter your Proton email and password. Enter a six-digit code if needed. Saved rclone authenticators work automatically. Choose **Sign in**. When you see **Proton Drive connected**, continue below.
 
 New to Proton Drive? [Open it in your browser](https://drive.proton.me) once first. To renew a session, right-click the cloud and select **Reconnect Proton Drive…**. [More sign-in options](docs/SETUP.md#1-sign-in)
 

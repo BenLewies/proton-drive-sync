@@ -99,19 +99,25 @@ class Window(Gtk.ApplicationWindow):
         self.user.set_editable(not returning)
         self.user.set_input_purpose(Gtk.InputPurpose.EMAIL)
         self.password = self.field(self.fields, 'Password', True)
-        self.code = self.field(self.fields, 'Two-factor code (optional)')
+        extra = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        if self.account.automatic_2fa:
+            self.fields.append(label('Two-factor codes are filled in automatically.', 'note'))
+            self.code = self.field(extra, 'Use a code for this sign-in only')
+        else:
+            self.code = self.field(self.fields, 'Two-factor code (optional)')
         self.code.set_placeholder_text('6 digits')
         self.code.set_input_purpose(Gtk.InputPurpose.DIGITS)
         self.user.connect('activate', lambda *_: self.password.grab_focus())
         for field in (self.password, self.code):
             field.connect('activate', self.submit)
         self.more = Gtk.Expander(label='More options')
-        extra = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        self.mailbox = self.field(extra, 'Separate mailbox password', True)
+        mailbox_title = 'Update mailbox password' if self.account.two_passwords else 'Separate mailbox password'
+        self.mailbox = self.field(extra, mailbox_title, True)
+        if self.account.two_passwords:
+            self.mailbox.set_placeholder_text('Keep current password')
         self.mailbox.connect('activate', self.submit)
         extra.append(button('Manage accounts in rclone…', self.advanced))
         self.more.set_child(extra)
-        self.more.set_expanded(self.account.two_passwords)
         self.fields.append(self.more)
         self.error = label('', 'error')
         self.error.set_visible(False)
@@ -133,7 +139,8 @@ class Window(Gtk.ApplicationWindow):
         if self.busy:
             return
         values = (self.user.get_text().strip(), self.password.get_text(),
-                  self.code.get_text().replace(' ', ''), self.mailbox.get_text() if self.more.get_expanded() else '')
+                  self.code.get_text().replace(' ', '') if not self.account.automatic_2fa or self.more.get_expanded() else '',
+                  self.mailbox.get_text() if self.more.get_expanded() else '')
         try:
             validate(*values)
         except SetupError as exc:
@@ -169,6 +176,8 @@ class Window(Gtk.ApplicationWindow):
             self.error.set_text(message)
             self.error.set_visible(True)
             if 'code' in message and 'password' not in message:
+                if self.account.automatic_2fa:
+                    self.more.set_expanded(True)
                 self.code.grab_focus()
             else:
                 self.password.grab_focus()

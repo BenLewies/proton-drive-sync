@@ -59,6 +59,37 @@ class TestAccount(unittest.TestCase):
         self.assertIn('encoding = Slash', self.path.read_text())
         self.assertTrue(self.path.read_text().endswith(other))
 
+    def test_saved_authenticator_and_mailbox_survive_reconnect(self):
+        original = ('[proton]\ntype = protondrive\nusername = demo\n'
+                    'otp_secret_key = test-obscured\nmailbox_password = test-mailbox\n')
+        for code in ('', '012345'):
+            with self.subTest(manual=bool(code)):
+                self.path.write_text(original + '2fa = 111111\n')
+                profile = account.Account()
+                self.assertTrue(profile.automatic_2fa)
+                def verify_login(path, name):
+                    staged = path.read_text()
+                    self.assertIn('otp_secret_key = test-obscured', staged)
+                    self.assertNotIn('111111', staged)
+                    self.assertEqual('2fa =' in staged, bool(code))
+                    self.verify(path, name)
+                self.verify_mock.side_effect = verify_login
+                profile.connect('demo', 'secret-password', code)
+                saved = self.path.read_text()
+                self.assertIn('otp_secret_key = test-obscured', saved)
+                self.assertIn('mailbox_password = test-mailbox', saved)
+                self.assertNotIn('2fa =', saved)
+
+    def test_rejects_loss_of_saved_authenticator(self):
+        original = '[proton]\ntype = protondrive\nusername = demo\notp_secret_key = test-obscured\n'
+        self.path.write_text(original)
+        def drop_key(path, name):
+            path.write_text('[proton]\ntype = protondrive\nusername = demo\nclient_refresh_token = new\n')
+        self.verify_mock.side_effect = drop_key
+        with self.assertRaisesRegex(account.SetupError, 'preserve'):
+            account.Account().connect('demo', 'secret-password')
+        self.assertEqual(self.path.read_text(), original)
+
     def test_rejected_login_keeps_original(self):
         original = '[proton]\ntype = protondrive\nusername = demo\n'
         self.path.write_text(original)

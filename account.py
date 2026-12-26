@@ -63,7 +63,7 @@ def section(data, name):
     except (configparser.Error, KeyError):
         raise SetupError(ADVANCED) from None
     if (values.get('type') != 'protondrive' or not values.get('username')
-            or values.get('otp_secret_key') or any('\n' in v for v in values.values())):
+            or any('\n' in v for v in values.values())):
         raise SetupError(ADVANCED)
     return start, end, values
 
@@ -128,6 +128,7 @@ class Account:
         if not values and self.has_history():
             raise SetupError('Restore the original rclone account before reconnecting this folder.')
         self.username = values.get('username', '')
+        self.automatic_2fa = bool(values.get('otp_secret_key'))
         self.two_passwords = bool(values.get('mailbox_password'))
 
     def has_history(self):
@@ -137,14 +138,15 @@ class Account:
         validate(username, password, code, mailbox)
         before = read_file(self.path)
         start, end, previous = section(before, self.name)
-        if previous.get('username', '') != self.username:
+        if (previous.get('username', '') != self.username
+                or bool(previous.get('otp_secret_key')) != self.automatic_2fa):
             raise SetupError(CHANGED)
         if self.username and self.username != username:
             raise SetupError('Reconnect the same account to protect your synced files.')
         if not self.username and self.has_history():
             raise SetupError('This folder already has a sync history. Restore its original account in rclone.')
         fields = {k: v for k, v in previous.items() if not k.startswith('client_')
-                  and k not in ('password', 'mailbox_password', '2fa')}
+                  and k not in ('password', '2fa')}
         fields.update(type='protondrive', username=username, password=obscure(password))
         if code:
             fields['2fa'] = code
@@ -157,6 +159,10 @@ class Account:
             verify(trial, self.name)
             verified = read_file(trial)
             _, _, saved = section(verified, self.name)
+            # Let rclone handle the saved authenticator, including when a
+            # one-time code overrides it for this login only.
+            if saved.get('otp_secret_key') != previous.get('otp_secret_key'):
+                raise SetupError('Could not preserve automatic two-factor authentication. Nothing was saved.')
             if saved.get('username') != username or not saved.get('client_refresh_token'):
                 raise SetupError('Proton did not save a session. Try signing in again.')
             verified = re.sub(r'(?im)^[ \t]*2fa[ \t]*=.*(?:\n|$)', '', verified)

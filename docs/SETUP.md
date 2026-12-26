@@ -16,9 +16,10 @@ Omarchy chooses the directory from the root manifest's `bjl.proton-drive` ID. Th
 Click the cloud button. Enter your Proton email and password, add a two-factor code if you use one, and choose **Sign in**. ProtonSync checks your login before saving it. You can close the window without starting a sync.
 
 - **New to Proton Drive?** [Open Proton Drive](https://drive.proton.me) in your browser once to create your keys.
+- **Automatic two-factor authentication?** ProtonSync uses your saved rclone authenticator. For a single login, you can enter a code under **More options** without replacing it.
 - **Two passwords?** Open **More options** and enter your separate mailbox password.
 - **Session expired?** Choose **Reconnect Proton Drive…** from the right-click menu. The account name stays fixed to protect your existing folder.
-- **Custom rclone setup?** Use **More options → Manage accounts in rclone…** or run `rclone config`. Use this for encrypted configuration files, linked files and stored authenticator secrets. Without GTK 4 or python-gobject the terminal opens instead. Choose the Proton Drive backend and the remote name `proton` unless you changed it in the config. Select **Check account access** when finished.
+- **Custom rclone setup?** Use **More options → Manage accounts in rclone…** or run `rclone config`. Use this for encrypted configuration files and linked files. Without GTK 4 or python-gobject the terminal opens instead. Choose the Proton Drive backend and the remote name `proton` unless you changed it in the config. Select **Check account access** when finished.
 
 [Proton Drive backend information](https://rclone.org/protondrive/) · [Credential handling](../SECURITY.md)
 
