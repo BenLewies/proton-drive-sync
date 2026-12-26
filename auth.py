@@ -4,10 +4,10 @@
 """Check remote access without syncing; credentials stay in interactive rclone."""
 import argparse
 import json
-import shutil
 import subprocess
 import tempfile
 
+import backend
 from config import load, read_config
 
 
@@ -18,14 +18,14 @@ def check(force=False):
             return {'state': 'disabled', 'detail': 'Automatic account checks are disabled.'}
     except (OSError, ValueError):
         return {'state': 'configuration_error', 'detail': 'Check the ProtonSync configuration.'}
-    if not shutil.which('rclone'):
-        return {'state': 'missing_dependency', 'detail': 'Install rclone to sign in to Proton Drive.'}
+    if not backend.available():
+        return {'state': 'missing_dependency', 'detail': 'Sync runtime unavailable. Check the installation guide.'}
     # Discard directory names; retain at most 16 KiB of diagnostic text privately
     # for classification. Never return raw stderr, account data or filenames.
     with tempfile.TemporaryFile() as errors:
         try:
             result = subprocess.run([
-                'rclone', 'lsd', remote, '--max-depth', '1',
+                backend.RCLONE, 'lsd', remote, '--max-depth', '1',
                 '--contimeout', '8s', '--timeout', '15s', '--retries', '1',
                 '--low-level-retries', '1', '--ask-password=false', '--log-level', 'ERROR',
             ], stdout=subprocess.DEVNULL, stderr=errors, timeout=25)
@@ -48,8 +48,8 @@ def check(force=False):
 
 
 def login():
-    if not shutil.which('rclone'):
-        print('Install rclone first, then open account setup again.')
+    if not backend.available():
+        print('Sync runtime unavailable. Check the installation guide.')
         input('Press Enter to close. ')
         return 1
     try:
@@ -65,7 +65,7 @@ def login():
     print('or edit that existing remote to update your password and current two-factor code.')
     print('Enter credentials only in rclone prompts. Quit rclone when finished.')
     print('This does not initialize sync or start the sync timer.\n')
-    subprocess.run(['rclone', 'config'], check=False)
+    subprocess.run([backend.RCLONE, 'config'], check=False)
     result = check(force=True)
     print('\n' + result['detail'])
     if result['state'] == 'ready':

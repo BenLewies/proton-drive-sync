@@ -9,7 +9,7 @@ omarchy plugin add https://github.com/BenLewies/proton-drive-sync --enable
 cd ~/.config/omarchy/plugins/bjl.proton-drive
 ```
 
-Omarchy chooses the directory from the root manifest's `bjl.proton-drive` ID. This installs and enables the widget; sync services and account setup remain the explicit steps below. For an existing installation, use `omarchy plugin update bjl.proton-drive` instead of adding it again.
+Omarchy chooses the directory from the root manifest's `bjl.proton-drive` ID. This installs and enables the widget; sign in to sync on demand. Scheduled services are optional. For an existing installation, use `omarchy plugin update bjl.proton-drive` instead of adding it again.
 
 ## 1. Sign in
 
@@ -19,7 +19,7 @@ Click the cloud button. Enter your Proton email and password, add a two-factor c
 - **Automatic two-factor authentication?** ProtonSync uses your saved rclone authenticator. For a single login, you can enter a code under **More options** without replacing it.
 - **Two passwords?** Open **More options** and enter your separate mailbox password.
 - **Session expired?** Choose **Reconnect Proton Drive…** from the right-click menu. The account name stays fixed to protect your existing folder.
-- **Custom rclone setup?** Use **More options → Manage accounts in rclone…** or run `rclone config`. Use this for encrypted configuration files and linked files. Without GTK 4 or python-gobject the terminal opens instead. Choose the Proton Drive backend and the remote name `proton` unless you changed it in the config. Select **Check account access** when finished.
+- **Custom rclone setup?** Use **More options → Manage accounts in rclone…** or on Linux x86-64 run `./runtime/rclone config` from the plugin directory. Use this for encrypted configuration files and linked files. Without GTK 4 or python-gobject the terminal opens instead. Choose the Proton Drive backend and the remote name `proton` unless you changed it in the config. Select **Check account access** when finished.
 
 [Proton Drive backend information](https://rclone.org/protondrive/) · [Credential handling](../SECURITY.md)
 
@@ -33,7 +33,7 @@ from the cloud menu. Subsequent runs use **Sync now…**. Both require typing
 downloads, follow the recovery instructions in step 3 with `python3 sync.py`
 in place of the installed launcher.
 
-For scheduled sync only, run `./install-services.sh` from the plugin directory. It installs a runner in `~/.local/bin`, Python files in `~/.local/lib/proton-drive-sync`, and two systemd user units. It creates a private config file only if one is absent and never enables the timer automatically.
+For scheduled sync only, run `./install-services.sh` from the plugin directory. It installs a runner in `~/.local/bin`, Python files and a copy of the sync runtime in `~/.local/lib/proton-drive-sync`, and two systemd user units. It creates a private config file only if one is absent and never enables the timer automatically.
 
 Edit `~/.config/proton-drive-sync/config.json` (or `$XDG_CONFIG_HOME/proton-drive-sync/config.json`):
 

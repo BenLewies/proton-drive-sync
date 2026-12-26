@@ -16,9 +16,9 @@ _No response_
 
 ### Maintainer notes
 
-ProtonSync 1.5.0 is an independent MIT-licensed bar widget for two-way Proton Drive sync. The plugin requires rclone with Proton Drive and bisync support. Users sign in, review both folders and confirm each on-demand run from the widget. Scheduled sync is optional. Please assess whether the rclone prerequisite requires manual setup. Sync propagates deletions both ways.
+Please list ProtonSync 1.6.0 with standard installation on Linux x86-64. The repository includes a static rclone 1.76.1 helper, pinned Go modules, notices and a byte-for-byte rebuild check in runtime/build/verify.sh. No separate package, build, installer or service is required for on-demand sync on this platform. Other architectures require /usr/bin/rclone. Users sign in, review both folders and confirm each run. Deletions propagate both ways.
 
-The sign-in window verifies access through rclone before saving the login and preserves existing automatic two-factor authentication. The widget checks access on startup and every five minutes unless `check_login` is false. The service installer runs as the user and requires `--replace` to replace program files. Installing missing system packages may require administrator access.
+The sign-in window verifies access through rclone before saving the login and preserves existing automatic two-factor authentication. The widget checks access on startup and every five minutes unless `check_login` is false. The service installer runs as the user and requires `--replace` to replace program files. Scheduled sync is optional.
 
 Optional AI troubleshooting runs only when selected and may share log excerpts with the configured provider. No telemetry. The preview uses original artwork and example data.
 

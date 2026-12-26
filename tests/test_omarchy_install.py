@@ -68,6 +68,10 @@ esac
                 'shell enablePlugin bjl.proton-drive {}'])
             self.assertFalse((home / '.config/systemd/user').exists())
             self.assertFalse((home / 'ProtonDrive').exists())
+            isolated = dict(env, PATH=str(stubs), RCLONE_CONFIG=str(home / 'empty.conf'))
+            auth = subprocess.run([shutil.which('python3'), str(installed / 'auth.py')],
+                                  env=isolated, capture_output=True, text=True, timeout=15, check=True)
+            self.assertEqual(json.loads(auth.stdout)['state'], 'not_configured', auth.stdout)
             (installed / 'keep.txt').write_text('keep')
             duplicate = subprocess.run(
                 ['omarchy', 'plugin', 'add', str(source), '--yes'],

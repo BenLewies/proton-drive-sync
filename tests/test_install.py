@@ -14,7 +14,7 @@ class Installation(unittest.TestCase):
             home = Path(directory)
             stubs = home / 'stubs'
             stubs.mkdir()
-            for name, script in {'systemctl': 'printf "%s\\n" "$*" >> "$HOME/calls"', 'rclone': 'exit 0'}.items():
+            for name, script in {'systemctl': 'printf "%s\\n" "$*" >> "$HOME/calls"'}.items():
                 target = stubs / name
                 target.write_text('#!/bin/bash\n' + script + '\n')
                 target.chmod(0o755)
@@ -29,6 +29,9 @@ class Installation(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn('enable', (home / 'calls').read_text())
             self.assertNotIn('start', (home / 'calls').read_text())
+            runtime = home / '.local/lib/proton-drive-sync/runtime/rclone'
+            self.assertTrue(os.access(runtime, os.X_OK))
+            self.assertEqual(runtime.read_bytes(), (ROOT / 'runtime/rclone').read_bytes())
             config = home / '.config/proton-drive-sync/config.json'
             config.write_text('{"remote":"custom:"}')
             state = home / '.local/state/proton-drive-sync'
@@ -41,6 +44,7 @@ class Installation(unittest.TestCase):
             self.assertEqual(config.read_text(), '{"remote":"custom:"}')
             result = run('uninstall-services.sh')
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(runtime.exists())
             self.assertTrue(config.exists())
             self.assertEqual((state / 'important').read_text(), 'inventory')
             self.assertFalse((home / '.local/bin/proton-drive-sync').exists())

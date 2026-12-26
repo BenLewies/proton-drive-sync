@@ -13,9 +13,9 @@
 
 ## Install
 
-You need Omarchy with Quickshell and the plugin CLI (tested on 4.6.1), Git, Bash, Python 3.11+, rclone with Proton Drive and bisync support, and xdg-utils. Scheduled sync also requires systemd user services. The repository includes the widget, artwork, Python helpers, installer and service files. The sign-in window uses GTK 4 and python-gobject. No pip packages or separate sync scripts are needed.
+On **Linux x86-64**, one command installs the widget and its [bundled sync runtime](runtime/README.md). No separate rclone installation, build or service is required. The plugin uses Omarchy’s plugin CLI, Quickshell, Git, Bash and Python 3.11+ (tested on Omarchy 4.6.1). On other architectures, supply a compatible `/usr/bin/rclone` with Proton Drive and bisync support.
 
-To install missing packages, run `omarchy pkg add git python python-gobject gtk4 rclone xdg-utils libnotify`. Omarchy may ask for administrator access for this package installation. The widget uses `notify-send` for launch errors.
+GTK 4 and python-gobject provide the sign-in window. Without them, sign-in uses the terminal. The widget uses xdg-open for links and notify-send for launch errors. Only scheduled sync uses systemd user services.
 
 **1. Add the widget.** Already installed? See [Update](#update).
 
@@ -96,7 +96,7 @@ For an older standalone runner, read [Migration](docs/SETUP.md#migrating-the-ori
 omarchy plugin update bjl.proton-drive
 ```
 
-For the packaged service, wait for sync to finish. Replacement stops both units and backs up program files while preserving configuration and sync history.
+If you installed the optional service, refresh its separate copy of the runtime after updating the plugin. Wait for sync to finish. Replacement stops both units and backs up program files while preserving configuration and sync history.
 
 ```bash
 cd ~/.config/omarchy/plugins/bjl.proton-drive

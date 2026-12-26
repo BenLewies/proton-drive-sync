@@ -1,4 +1,6 @@
 """Portable package checks; Omarchy's own validator remains the authority."""
+import hashlib
+import os
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -30,3 +32,11 @@ assert (root / 'assets/icon.svg').read_text() == button
 assert button.split('</title>', 1)[1].split('</svg>', 1)[0].strip() in (root / 'assets/preview.svg').read_text()
 assert (root / 'assets/preview.svg').read_text().count('xlink:href="#desktop-button"') == 2
 print('Package, manifest, license and assets OK')
+
+runtime = root / 'runtime'
+assert os.access(runtime / 'rclone', os.X_OK)
+records = dict(line.split()[::-1] for line in (runtime / 'SHA256SUMS').read_text().splitlines())
+assert set(records) == {'rclone', 'NOTICES.txt'}
+for filename, checksum in records.items():
+    assert hashlib.sha256((runtime / filename).read_bytes()).hexdigest() == checksum, filename
+print('Runtime hashes and executable mode OK')

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- Bundle a reproducible Linux x86-64 rclone 1.76.1 helper for account access, on-demand sync and optional scheduled runs. No separate rclone installation is needed on this platform.
+- Existing scheduled users should refresh the service copy after updating the plugin. See the README before replacing it.
+
 ## 1.5.0
 
 - Review the selected folders and confirm an initial download or two-way sync from the bar. Scheduling is optional. rclone is still required.

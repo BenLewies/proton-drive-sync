@@ -5,7 +5,8 @@ set -euo pipefail
 umask 077
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 [[ $# == 0 || ( $# == 1 && $1 == --replace ) ]] || { echo 'Usage: ./install-services.sh [--replace]' >&2; exit 2; }
-for cmd in python3 rclone systemctl; do command -v "$cmd" >/dev/null || { echo "Missing dependency: $cmd" >&2; exit 1; }; done
+for cmd in python3 systemctl; do command -v "$cmd" >/dev/null || { echo "Missing dependency: $cmd" >&2; exit 1; }; done
+python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1]); import backend; sys.exit(0 if backend.available() else "Missing sync runtime")' "$root"
 lib="$HOME/.local/lib/proton-drive-sync"
 bin="$HOME/.local/bin/proton-drive-sync"
 units="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
@@ -30,7 +31,10 @@ if [[ ${1:-} == --replace ]]; then
   done
 fi
 mkdir -p -- "$lib" "$(dirname -- "$bin")" "$units" "$config"
-install -m 644 "$root/config.py" "$root/sync.py" "$lib/"
+mkdir -p -- "$lib/runtime"
+install -m 755 "$root/runtime/rclone" "$lib/runtime/"
+install -m 644 "$root/runtime/NOTICES.txt" "$lib/runtime/"
+install -m 644 "$root/backend.py" "$root/config.py" "$root/sync.py" "$lib/"
 cat > "$bin" <<'WRAPPER'
 #!/usr/bin/env bash
 exec python3 "$HOME/.local/lib/proton-drive-sync/sync.py" "$@"

@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import auth
+import backend
 import config
 
 
@@ -25,13 +26,13 @@ class AccountChecks(unittest.TestCase):
                          XDG_STATE_HOME=str(self.home / '.local/state'))
         env.start()
         self.addCleanup(env.stop)
-        dep = patch('auth.shutil.which', return_value='/usr/bin/rclone')
+        dep = patch('auth.backend.available', return_value=True)
         dep.start()
         self.addCleanup(dep.stop)
 
     def result(self, code=0, message=''):
         def run(args, **kwargs):
-            self.assertEqual(args[:2], ['rclone', 'lsd'])
+            self.assertEqual(args[:2], [backend.RCLONE, 'lsd'])
             self.assertEqual(kwargs['stdout'], subprocess.DEVNULL)
             self.assertEqual(kwargs['timeout'], 25)
             self.assertIn('--ask-password=false', args)
@@ -66,7 +67,7 @@ class AccountChecks(unittest.TestCase):
             self.assertEqual(auth.check()['state'], 'unavailable')
 
     def test_missing_dependency(self):
-        with patch('auth.shutil.which', return_value=None), patch('auth.subprocess.run') as run:
+        with patch('auth.backend.available', return_value=None), patch('auth.subprocess.run') as run:
             self.assertEqual(auth.check()['state'], 'missing_dependency')
             run.assert_not_called()
 
@@ -95,5 +96,5 @@ class AccountChecks(unittest.TestCase):
                 patch('auth.check', return_value={'state': 'ready', 'detail': 'Account access verified.'}) as check, \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(auth.login(), 0)
-        run.assert_called_once_with(['rclone', 'config'], check=False)
+        run.assert_called_once_with([backend.RCLONE, 'config'], check=False)
         check.assert_called_once_with(force=True)

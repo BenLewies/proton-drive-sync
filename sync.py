@@ -11,6 +11,8 @@ import subprocess
 import signal
 import sys
 import time
+
+import backend
 from config import load
 
 
@@ -69,7 +71,7 @@ def run(mode, *, confirm=False):
             atomic(binding, json.dumps(identity) + '\n')
         os.utime(state / 'run.lock', None)
         (state / 'progress.jsonl').write_text('')
-        args = ['rclone', 'bisync', str(local), remote,
+        args = [backend.RCLONE, 'bisync', str(local), remote,
                 '--workdir', str(state / 'bisync'), '--compare', 'size,checksum', '--checksum',
                 '--protondrive-enable-caching=false', '--conflict-resolve', 'none',
                 '--conflict-loser', 'num', '--resilient', '--recover', '--max-lock', '2m',
@@ -77,7 +79,7 @@ def run(mode, *, confirm=False):
         code = 1
         try:
             if mode != 'sync':
-                subprocess.run(['rclone', 'lsd', remote], check=True, stdout=subprocess.DEVNULL)
+                subprocess.run([backend.RCLONE, 'lsd', remote], check=True, stdout=subprocess.DEVNULL)
                 args += ['--resync', '--resync-mode', 'path2', '--backup-dir1',
                          str(state / 'recovery-backups' / time.strftime('%Y%m%d-%H%M%S'))]
             code = subprocess.run(args, check=False).returncode

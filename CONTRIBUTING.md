@@ -8,9 +8,11 @@ bash -n install-services.sh
 bash -n uninstall-services.sh
 python3 tests/validate_package.py
 omarchy plugin validate .
+# Go 1.27.5 is required only for the independent rebuild
+runtime/build/verify.sh
 ```
 
-Tests run in temporary directories. When rclone is available, an integration test synchronizes temporary local backends; it never contacts Proton. Test the real Proton backend separately against disposable data before release. Do not include credentials, private logs, user inventories or real screenshots containing filenames in commits or issues.
+Tests run in temporary directories. On Linux x86-64 the bundled helper runs without system rclone. An integration test synchronizes temporary local backends; it never contacts Proton. Test the real Proton backend separately against disposable data before release. Do not include credentials, private logs, user inventories or real screenshots containing filenames in commits or issues.
 
 Keep `bjl.proton-drive` stable. All config and state changes need migration guidance. New synchronization behavior must fail safely if initialization is missing or interrupted. Avoid automatic resync, forced deletion limits, or changing a remote while reusing its inventory.
 

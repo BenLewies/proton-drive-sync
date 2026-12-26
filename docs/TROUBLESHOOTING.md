@@ -2,7 +2,7 @@
 
 | Symptom | Next step |
 | --- | --- |
-| Initial sync required | Complete `--initialize`, then enable the timer. |
+| Initial sync required | Choose **Review first download…** from the cloud menu. Scheduling is optional. |
 | Cannot read sync status | Validate the config JSON and run `python3 status.py` from the plugin folder for the error. |
 | Last sync failed | Inspect `journalctl --user -u proton-drive-sync.service -n 60` and the state directory's `progress.jsonl`. |
 | Authentication failure | Click the button to sign in again. Use a fresh authenticator code and check **More options** if you use a separate mailbox password. |

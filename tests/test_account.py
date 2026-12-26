@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import account
+import backend
 
 
 class TestAccount(unittest.TestCase):
@@ -136,7 +137,7 @@ class TestTransport(unittest.TestCase):
     def test_password_uses_pipe(self):
         with patch('account.subprocess.run', return_value=subprocess.CompletedProcess([], 0, 'ok\n')) as run:
             account.obscure('secret-password')
-            self.assertEqual(run.call_args.args[0], ['rclone', 'obscure', '-'])
+            self.assertEqual(run.call_args.args[0], [backend.RCLONE, 'obscure', '-'])
             self.assertEqual(run.call_args.kwargs['input'], 'secret-password\n')
 
     def test_error_message_is_safe(self):

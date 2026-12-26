@@ -10,8 +10,12 @@ jobs:
       - name: Python tests and syntax
         run: |
           python3 -m unittest discover -s tests -v
-          python3 -m compileall -q config.py sync.py status.py auth.py account.py signin.py
+          python3 -m compileall -q backend.py config.py sync.py status.py auth.py account.py signin.py
           bash -n install-services.sh
           bash -n uninstall-services.sh
       - name: Manifest and asset integrity
         run: python3 tests/validate_package.py
+      - name: Rebuild rclone and compare the executable and notices byte for byte
+        run: |
+          go_root=$(GOTOOLCHAIN=go1.27.5 go env GOROOT)
+          PATH="$go_root/bin:$PATH" runtime/build/verify.sh

@@ -4,7 +4,6 @@ import io
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,6 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import config
 import sync
+import backend
 
 
 class SyncTests(unittest.TestCase):
@@ -49,7 +49,7 @@ class SyncTests(unittest.TestCase):
             self.mock.assert_not_called()
             sync.run('sync', confirm=True)
         self.mock.assert_called_once()
-        self.assertEqual(self.mock.call_args.args[0][:2], ['rclone', 'bisync'])
+        self.assertEqual(self.mock.call_args.args[0][:2], [backend.RCLONE, 'bisync'])
         self.assertFalse((self.home / '.config/systemd').exists())
 
     def test_uninitialized_does_not_call_rclone(self):
@@ -174,7 +174,6 @@ class SyncTests(unittest.TestCase):
         self.assertIn('Counts unavailable', result['diagnostics'])
 
 
-@unittest.skipUnless(shutil.which('rclone'), 'Optional integration test requires rclone')
 class LocalBackendIntegration(unittest.TestCase):
     def test_initialize_bidirectional_updates_and_deletion(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -187,7 +186,7 @@ class LocalBackendIntegration(unittest.TestCase):
             (cfg / 'config.json').write_text(json.dumps({'remote': 'fixture:' + str(cloud)}))
             rc = home / 'rclone.conf'
             rc.write_text('[fixture]\ntype = local\n')
-            env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / '.config'), XDG_STATE_HOME=str(home / '.local/state'), RCLONE_CONFIG=str(rc))
+            env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / '.config'), XDG_STATE_HOME=str(home / '.local/state'), RCLONE_CONFIG=str(rc), PATH=str(home / 'empty-path'))
             runner = str(Path(__file__).resolve().parents[1] / 'sync.py')
             def run(*args):
                 result = subprocess.run([sys.executable, runner, *args], env=env, capture_output=True, text=True, timeout=60)

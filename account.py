@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 
+import backend
 from config import load
 
 
@@ -24,7 +25,7 @@ def login_env():
 
 
 def config_path():
-    result = subprocess.run(['rclone', 'config', 'file', '--ask-password=false'],
+    result = subprocess.run([backend.RCLONE, 'config', 'file', '--ask-password=false'],
                             capture_output=True, text=True, timeout=5)
     lines = result.stdout.splitlines()
     if result.returncode or not lines or not Path(lines[-1]).is_absolute():
@@ -69,7 +70,7 @@ def section(data, name):
 
 
 def obscure(secret):
-    result = subprocess.run(['rclone', 'obscure', '-'], input=secret + '\n', env=login_env(),
+    result = subprocess.run([backend.RCLONE, 'obscure', '-'], input=secret + '\n', env=login_env(),
                             capture_output=True, text=True, timeout=5)
     value = result.stdout.strip()
     if result.returncode or not re.fullmatch(r'[a-zA-Z0-9_-]+', value):
@@ -90,7 +91,7 @@ def validate(username, password, code, mailbox):
 
 def verify(path, name):
     try:
-        result = subprocess.run(['rclone', 'lsd', name + ':', '--config', str(path),
+        result = subprocess.run([backend.RCLONE, 'lsd', name + ':', '--config', str(path),
                                  '--ask-password=false', '--max-depth', '1',
                                  '--retries', '1', '--low-level-retries', '1',
                                  '--contimeout', '8s', '--timeout', '15s', '--log-level', 'ERROR'],

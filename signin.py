@@ -2,11 +2,11 @@
 """Standalone GTK account window. No credentials cross the shell plugin IPC."""
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import threading
 
+import backend
 from account import Account, SetupError, validate
 
 try:
@@ -64,12 +64,10 @@ class Window(Gtk.ApplicationWindow):
         self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.box.add_css_class('proton')
         self.set_child(self.box)
-        if not shutil.which('rclone'):
-            self.box.append(label('Install rclone to sign in', 'heading'))
-            self.box.append(label('Run this command in a terminal, then reopen ProtonSync.'))
-            cmd = label('omarchy pkg add rclone', 'monospace')
-            cmd.set_selectable(True)
-            self.box.append(cmd)
+        if not backend.available():
+            self.box.append(label('Sync runtime unavailable', 'heading'))
+            self.box.append(label('Reinstall ProtonSync on Linux x86-64.' if backend.BUNDLED
+                                  else 'This platform requires /usr/bin/rclone.'))
             return
         try:
             self.account = Account()
