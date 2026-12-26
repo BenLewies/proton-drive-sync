@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/icon.png" width="88" alt="">
+  <img src="assets/bar-syncing.svg" width="88" alt="ProtonSync cloud button">
   <h1>ProtonSync</h1>
   <p>Sync a local folder with Proton Drive. See what’s waiting, what’s moving and when your files last synced, right from the Omarchy bar.</p>
   <p><a href="#install">Install</a> · <a href="docs/SETUP.md">Setup guide</a> · <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a> · <a href="CHANGELOG.md">What’s new</a></p>

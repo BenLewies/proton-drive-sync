@@ -25,4 +25,7 @@ preview = root / 'preview.png'
 assert preview.stat().st_size <= 50_000_000
 data = preview.read_bytes()
 assert 0 < int.from_bytes(data[16:20]) * int.from_bytes(data[20:24]) <= 40_000_000
+button = (root / 'assets/bar-syncing.svg').read_text()
+assert (root / 'assets/icon.svg').read_text() == button
+assert button.split('</title>', 1)[1].split('</svg>', 1)[0].strip() in (root / 'assets/preview.svg').read_text()
 print('Package, manifest, license and assets OK')
