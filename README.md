@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="assets/icon.png" width="112" alt="Proton Drive Sync icon">
-  <h1>Proton Drive Sync</h1>
+  <img src="assets/icon.svg" width="88" alt="ProtonSync cloud button">
+  <h1>ProtonSync</h1>
   <p><strong>Your drive. Always in view.</strong></p>
   <p>Two-way Proton Drive folder sync with clear, live status in your Omarchy bar.</p>
   <p><a href="LICENSE">MIT license</a> · <a href="docs/SETUP.md">Setup guide</a> · <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a> · <a href="CHANGELOG.md">What's new</a></p>
 </div>
 
-![Illustrated Omarchy bar with the Proton Drive Sync widget; example data](preview.png)
+![ProtonSync button and illustrated menu during a sync](preview.png)
 
 ## Know where your files stand
 
